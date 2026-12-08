@@ -1,0 +1,1370 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transmisión Rebelde · TR-0029 · 08/12/2026</title>
+<meta name="description" content="Parte diario de prensa en español: lo esencial, temas por sector y contraste de medios.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Share+Tech+Mono&family=VT323&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================
+   TRANSMISIÓN REBELDE · plantilla de informe diario
+   Paleta en tokens. Mobile-first. Sin imágenes externas.
+   ========================================================== */
+:root {
+  --space: #06070a;
+  --panel: #101318;
+  --panel-2: #161a21;
+  --metal: #2c3139;
+  --rivet: #5d6570;
+  --orange: #ff7a1a;
+  --orange-soft: #ffa15c;
+  --bone: #ece4cf;
+  --bone-dim: #b8b09d;
+  --amber: #ffb23a;
+  --amber-dim: #8c6016;
+  --alert: #ff3b30;
+  --grid: rgba(255, 178, 58, 0.14);
+  --gutter: 16px;
+  --display: "Saira Stencil One", "Arial Narrow", Impact, sans-serif;
+  --mono: "Share Tech Mono", ui-monospace, Menlo, Consolas, monospace;
+  --readout: "VT323", "Share Tech Mono", monospace;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html { -webkit-text-size-adjust: 100%; background: var(--space); }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 120% 60% at 50% -10%, rgba(255, 122, 26, 0.10), transparent 60%),
+    radial-gradient(ellipse 100% 50% at 50% 110%, rgba(255, 178, 58, 0.08), transparent 70%),
+    var(--space);
+  color: var(--bone);
+  font-family: var(--mono);
+  font-size: 16px;
+  line-height: 1.55;
+  overflow-x: hidden;
+}
+
+/* Grano analógico (SVG en línea) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.55;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* Líneas de escaneo CRT muy suaves */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 49;
+  background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0) 0 2px, rgba(0, 0, 0, 0.16) 2px 3px);
+  opacity: 0.4;
+}
+
+/* Campo de estrellas lento */
+.stars {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: -300px;
+  height: calc(100% + 300px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.35;
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, #fff, transparent),
+    radial-gradient(1px 1px at 58% 42%, #ffe2b0, transparent),
+    radial-gradient(1.5px 1.5px at 81% 9%, #fff, transparent),
+    radial-gradient(1px 1px at 33% 73%, #ffd9a0, transparent),
+    radial-gradient(1px 1px at 92% 66%, #fff, transparent),
+    radial-gradient(1px 1px at 4% 88%, #fff, transparent);
+  background-size: 260px 260px;
+  animation: deriva 140s linear infinite;
+}
+@keyframes deriva {
+  from { transform: translateY(0); }
+  to { transform: translateY(300px); }
+}
+
+.wrap {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 12px var(--gutter) 40px;
+}
+
+/* ---------- Señal entrante (arranque) ---------- */
+.boot {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: var(--space);
+  display: flex;
+  align-items: center;
+  padding: 24px var(--gutter);
+  pointer-events: none;
+  animation: fuera 0.6s ease 2.3s forwards;
+}
+.boot-bloque {
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  font-family: var(--readout);
+  font-size: 22px;
+  color: var(--amber);
+  text-shadow: 0 0 8px rgba(255, 178, 58, 0.5);
+}
+.boot-bloque p {
+  margin: 0 0 4px;
+  opacity: 0;
+  animation: aparece 0.2s steps(2, end) forwards;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.boot-bloque p:nth-child(1) { animation-delay: 0.1s; }
+.boot-bloque p:nth-child(2) { animation-delay: 0.5s; }
+.boot-bloque p:nth-child(3) { animation-delay: 0.9s; }
+.boot-bloque p:nth-child(4) { animation-delay: 1.3s; }
+.boot-bloque p:nth-child(5) { animation-delay: 1.7s; color: var(--orange); }
+.boot-barra {
+  height: 8px;
+  margin-top: 14px;
+  border: 1px solid var(--amber-dim);
+  overflow: hidden;
+}
+.boot-barra i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--amber);
+  animation: llena 1.7s linear 0.1s forwards;
+}
+@keyframes aparece { to { opacity: 1; } }
+@keyframes llena { to { width: 100%; } }
+@keyframes fuera { to { opacity: 0; visibility: hidden; } }
+
+/* ---------- Paneles metálicos con chaflán ---------- */
+.panel {
+  position: relative;
+  background: linear-gradient(180deg, var(--panel-2), var(--panel));
+  border: 1px solid var(--metal);
+  padding: 18px 16px 16px;
+  clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  min-width: 0;
+}
+/* remaches */
+.panel::before,
+.panel::after {
+  content: "";
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #9aa2ad, var(--rivet) 60%, #20242b);
+  top: 6px;
+}
+.panel::before { left: 6px; }
+.panel::after { right: 6px; }
+
+.panel--cabina {
+  border-color: var(--amber-dim);
+}
+
+/* ---------- Cabecera ---------- */
+.franja {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--bone-dim);
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--metal);
+}
+.franja strong { color: var(--amber); font-weight: normal; }
+
+.titulo {
+  margin: 18px 0 6px;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(30px, 9.4vw, 52px);
+  line-height: 1.02;
+  letter-spacing: 0.02em;
+  color: var(--orange);
+  text-shadow: 0 0 18px rgba(255, 122, 26, 0.25);
+  overflow-wrap: anywhere;
+}
+.subtitulo {
+  margin: 0 0 14px;
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--bone-dim);
+}
+
+.lecturas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+}
+.lectura {
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--metal);
+  background: rgba(0, 0, 0, 0.35);
+  min-width: 0;
+}
+.lectura dt {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--bone-dim);
+}
+.lectura dd {
+  margin: 0;
+  font-family: var(--readout);
+  font-size: 30px;
+  line-height: 1.05;
+  color: var(--amber);
+  text-shadow: 0 0 8px rgba(255, 178, 58, 0.4);
+  overflow-wrap: anywhere;
+}
+.lectura--ancha { grid-column: 1 / -1; }
+.lectura--ancha dd { font-size: 24px; }
+
+.microtexto {
+  margin-top: 12px;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--bone-dim);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+.microtexto span::before { content: "▸ "; color: var(--orange); }
+
+/* ---------- Títulos de sección ---------- */
+.seccion { margin-top: 30px; }
+.cabecera-sector {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 12px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--orange);
+}
+.cabecera-sector .codigo {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--amber);
+  white-space: nowrap;
+}
+.cabecera-sector h2 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 22px;
+  letter-spacing: 0.03em;
+  color: var(--bone);
+  overflow-wrap: anywhere;
+}
+.vacio {
+  margin: 0;
+  padding: 12px;
+  border: 1px dashed var(--rivet);
+  color: var(--bone-dim);
+  font-size: 14px;
+}
+
+/* ---------- Lo esencial (teletipo) ---------- */
+.teletipo {
+  list-style: none;
+  margin: 0;
+  padding: 14px 14px 12px;
+  background: #050607;
+  border: 1px solid var(--amber-dim);
+  font-size: 15px;
+}
+.teletipo li {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: 8px;
+  padding: 7px 0;
+  border-bottom: 1px solid rgba(255, 178, 58, 0.1);
+}
+.teletipo li:last-child { border-bottom: 0; }
+.teletipo .hora { color: var(--orange); }
+.teletipo .texto { color: var(--bone); }
+
+/* ---------- Tarjeta de tema (expediente) ---------- */
+.lista-temas {
+  display: grid;
+  gap: 18px;
+}
+.expediente {
+  position: relative;
+  padding: 0;
+  min-width: 0;
+}
+.expediente-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 14px;
+  background: var(--metal);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--bone-dim);
+}
+.expediente-cuerpo {
+  padding: 14px 16px 16px;
+  background: linear-gradient(180deg, var(--panel-2), var(--panel));
+  border: 1px solid var(--metal);
+  border-top: 0;
+  clip-path: polygon(14px 0, 100% 0, 100% 100%, 0 100%, 0 14px);
+  min-width: 0;
+}
+.sello {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 2px solid var(--orange);
+  color: var(--orange);
+  font-family: var(--display);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  transform: rotate(-2deg);
+}
+.sello--act {
+  border-color: var(--amber);
+  color: var(--amber);
+}
+.expediente h3 {
+  margin: 12px 0 10px;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(20px, 6vw, 26px);
+  line-height: 1.15;
+  color: var(--bone);
+  overflow-wrap: anywhere;
+}
+.resumen p {
+  margin: 0 0 10px;
+  color: var(--bone);
+  font-size: 15px;
+}
+.resumen p:last-child { margin-bottom: 0; }
+
+.etiqueta-bloque {
+  margin: 18px 0 8px;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--amber);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.etiqueta-bloque::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--metal);
+}
+
+/* Chips de medios */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.chip {
+  display: inline-block;
+  padding: 5px 10px;
+  border: 1px solid var(--rivet);
+  background: #0a0c0f;
+  color: var(--bone);
+  text-decoration: none;
+  font-size: 13px;
+  clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.chip:hover,
+.chip:focus-visible { border-color: var(--orange); color: var(--orange-soft); outline: none; }
+.chip:focus-visible { box-shadow: 0 0 0 2px var(--orange); }
+
+/* Enfoque por medio + medidor de cabina */
+.enfoques {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.enfoque {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  padding: 10px 10px 10px 12px;
+  border-left: 2px solid var(--metal);
+  background: rgba(0, 0, 0, 0.25);
+}
+.enfoque-medio {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+.enfoque-frase { margin: 0; font-size: 14px; color: var(--bone); }
+.medidor-fila {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.medidor {
+  display: flex;
+  gap: 3px;
+  margin: 0;
+  padding: 3px;
+  border: 1px solid var(--rivet);
+  background: #050607;
+}
+.medidor span {
+  display: block;
+  width: 24px;
+  height: 10px;
+  background: #1e232a;
+}
+.medidor[data-nivel="neutral"] span:nth-child(1) { background: var(--bone-dim); }
+.medidor[data-nivel="leve"] span:nth-child(-n+2) { background: var(--amber); }
+.medidor[data-nivel="marcado"] span { background: var(--orange); }
+.nivel {
+  font-family: var(--readout);
+  font-size: 20px;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  color: var(--bone);
+}
+.nivel[data-nivel="leve"] { color: var(--amber); }
+.nivel[data-nivel="marcado"] { color: var(--orange-soft); }
+
+/* Contraste de datos */
+.dato {
+  margin: 0;
+  padding: 10px 12px;
+  border-left: 3px solid var(--orange);
+  background: rgba(255, 122, 26, 0.07);
+  font-size: 15px;
+}
+.dato-cifra {
+  display: block;
+  font-family: var(--readout);
+  font-size: 30px;
+  line-height: 1.05;
+  color: var(--orange-soft);
+}
+.dato-fuente {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--bone-dim);
+}
+.dato-fuente a { color: var(--amber); }
+.dato-fuente a:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+
+/* Enlaces genéricos */
+a { color: var(--amber); }
+a:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+
+/* ---------- Pie ---------- */
+.pie {
+  margin-top: 34px;
+  padding: 16px;
+}
+.pie h2 {
+  margin: 0 0 10px;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 18px;
+  color: var(--bone);
+}
+.pie ul {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pie ul li {
+  padding: 3px 8px;
+  border: 1px dashed var(--rivet);
+  color: var(--bone-dim);
+  font-size: 13px;
+}
+.pie-datos {
+  margin: 0 0 14px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--bone-dim);
+}
+.pie-datos strong { color: var(--amber); font-weight: normal; }
+.boton {
+  display: inline-block;
+  padding: 10px 16px;
+  border: 1px solid var(--orange);
+  color: var(--orange-soft);
+  text-decoration: none;
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+}
+.boton:hover,
+.boton:focus-visible { background: rgba(255, 122, 26, 0.12); outline: none; }
+
+/* ---------- Ajustes de ancho mayor ---------- */
+@media (min-width: 600px) {
+  .wrap { padding-top: 24px; }
+  .lecturas { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .lectura--ancha { grid-column: span 2; }
+  .expediente-cuerpo { padding: 18px 22px 22px; }
+  .enfoque { grid-template-columns: 150px minmax(0, 1fr); align-items: start; }
+  .enfoque .medidor-fila { flex-direction: column; align-items: flex-start; }
+}
+
+/* ---------- Movimiento reducido: sin animaciones ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .stars { animation: none; }
+  .boot { display: none; }
+  body::before, body::after { opacity: 0.2; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- Arranque: "señal entrante" (CSS puro, se oculta solo) -->
+<div class="boot" aria-hidden="true">
+  <div class="boot-bloque">
+    <p>&gt; ENLACE ENTRANTE… CANAL SEGURO</p>
+    <p>&gt; BUSCANDO PORTADORA 4.7 GHz</p>
+    <p>&gt; DESCIFRANDO CABECERA TR-0029</p>
+    <p>&gt; VERIFICANDO FUENTES (14/14)</p>
+    <p>&gt; SEÑAL ESTABLE. PARTE LISTO.</p>
+    <div class="boot-barra"><i></i></div>
+  </div>
+</div>
+
+<div class="stars" aria-hidden="true"></div>
+
+<main class="wrap">
+
+  <!-- ===================== CABECERA ===================== -->
+  <header class="panel panel--cabina">
+    <div class="franja">
+      <span>CANAL SEGURO · <strong>ENLACE 07</strong></span>
+      <span>CLASIF. <strong>B-3</strong></span>
+    </div>
+
+    <h1 class="titulo">TRANSMISIÓN<br>REBELDE</h1>
+    <p class="subtitulo">Resumen de prensa · últimas 24 horas</p>
+
+    <dl class="lecturas">
+      <div class="lectura">
+        <dt>Fecha</dt>
+        <dd>08.12.26</dd>
+      </div>
+      <div class="lectura">
+        <dt>Nº transmisión</dt>
+        <dd>TR-0029</dd>
+      </div>
+      <div class="lectura">
+        <dt>Temas</dt>
+        <dd>10</dd>
+      </div>
+      <div class="lectura">
+        <dt>Medios</dt>
+        <dd>12</dd>
+      </div>
+      <div class="lectura lectura--ancha">
+        <dt>Hora de lectura (local)</dt>
+        <dd id="reloj">--:--</dd>
+      </div>
+    </dl>
+
+    <div class="microtexto" aria-hidden="true">
+      <span>Coord. 40°25′N 03°42′O</span>
+      <span>Sectores 01–07</span>
+      <span>Emisión 07:05 h</span>
+      <span>Ventana móvil · 24 horas</span>
+    </div>
+  </header>
+
+  <!-- ===================== LO ESENCIAL ===================== -->
+  <section class="seccion" aria-labelledby="esencial">
+    <div class="cabecera-sector">
+      <span class="codigo">BLOQUE 00</span>
+      <h2 id="esencial">Lo esencial</h2>
+    </div>
+
+    <ol class="teletipo">
+      <!-- INICIO LO ESENCIAL ITEM -->
+<li><span class="hora">08/12 01:57</span><span class="texto">ABC publica una alegación de traslados en furgoneta en Melilla; la Junta Electoral había rechazado las quejas presentadas por PP y Vox.</span></li>
+<!-- FIN LO ESENCIAL ITEM -->
+      <!-- INICIO LO ESENCIAL ITEM -->
+<li><span class="hora">08/12 05:30</span><span class="texto">La Audiencia Nacional deniega la prisión provisional de Sito Miñanco; su condena aún no es firme.</span></li>
+<!-- FIN LO ESENCIAL ITEM -->
+      <!-- INICIO LO ESENCIAL ITEM -->
+<li><span class="hora">07/12 19:56</span><span class="texto">Trump condiciona una amenaza sobre tropas en Europa y ayuda a Ucrania a un posible cierre del Gobierno.</span></li>
+<!-- FIN LO ESENCIAL ITEM -->
+      <!-- INICIO LO ESENCIAL ITEM -->
+<li><span class="hora">08/12 00:55</span><span class="texto">El IPC colombiano alcanza el 6,62% interanual, según el dato oficial de noviembre.</span></li>
+<!-- FIN LO ESENCIAL ITEM -->
+      <!-- INICIO LO ESENCIAL ITEM -->
+<li><span class="hora">07/12 19:15</span><span class="texto">España sub-17 vence a Argentina en los penaltis y alcanza las semifinales del Mundial.</span></li>
+<!-- FIN LO ESENCIAL ITEM -->
+    </ol>
+  </section>
+
+  <!-- ===================== SECTOR: ESPAÑA ===================== -->
+  <!-- INICIO SECTOR -->
+  <section class="seccion" id="espana" aria-labelledby="t-espana">
+    <div class="cabecera-sector">
+      <span class="codigo">SECTOR 01</span>
+      <h2 id="t-espana">España</h2>
+    </div>
+
+    <div class="lista-temas">
+<!-- INICIO TARJETA TEMA -->
+      <article class="expediente" aria-labelledby="tema-1-titulo">
+        <div class="expediente-cabecera">
+          <span>EXP. TR0029-01 · España</span>
+          <span class="sello">NUEVO</span>
+        </div>
+        <div class="expediente-cuerpo">
+          <h3 id="tema-1-titulo">La Junta Electoral rechazó las quejas del 29-N; ABC publica una alegación sobre furgonetas</h3>
+          <div class="resumen">
+            <p>La Junta Electoral de Melilla rechazó las quejas de PP y Vox sobre presuntas anomalías en la votación del 29-N: la información publicada por EL PAÍS indica que no encontró elementos suficientes para remitir el caso a la Fiscalía ni repetir los comicios. Al día siguiente, ABC publicó, citando fuentes de inteligencia no identificadas, que tres furgonetas trasladaban a electores residentes en Marruecos desde la frontera a colegios electorales.</p>
+<p>Son piezas relacionadas, pero la resolución sobre las impugnaciones presentadas no confirma ni desmiente por sí sola el relato de las furgonetas, que apareció después. En las fuentes consultadas no hay una comprobación independiente del traslado, su alcance ni su posible efecto en el resultado.</p>
+          </div>
+          <p class="etiqueta-bloque">Lo cubren</p>
+          <ul class="chips">
+            <!-- INICIO CHIP MEDIO -->
+<li><a class="chip" href="https://www.abc.es/espana/tres-furgonetas-trasladaban-votantes-residentes-marruecos-frontera-20261208013715-nt.html" rel="noopener">ABC</a></li>
+<!-- FIN CHIP MEDIO -->
+<!-- INICIO CHIP MEDIO -->
+<li><a class="chip" href="https://elpais.com/espana/elecciones-generales/2026-12-07/la-junta-electoral-de-melilla-rechaza-las-quejas-del-pp-y-vox-por-supuestas-anomalias-en-las-elecciones-del-29-n.html" rel="noopener">El País</a></li>
+<!-- FIN CHIP MEDIO -->
+<!-- INICIO CHIP MEDIO -->
+<li><a class="chip" href="https://edatv.news/politica/pp-vox-impugnaran-elecciones-melilla-impulsaran-comision-investigacion-sistema-electoral" rel="noopener">EDATV</a></li>
+<!-- FIN CHIP MEDIO -->
+<!-- INICIO CHIP MEDIO -->
+<li><a class="chip" href="https://www.libertaddigital.com/espana/2026-12-07/el-pp-impugnara-los-resultados-del-29-n-en-melilla-ante-la-jec-7502690/" rel="noopener">Libertad Digital</a></li>
+<!-- FIN CHIP MEDIO -->
+          </ul>
+          <p class="etiqueta-bloque">Enfoque por medio</p>
+          <ul class="enfoques">
+            <!-- INICIO ENFOQUE MEDIO -->
+<li class="enfoque">
+              <span class="enfoque-medio">ABC</span>
+              <p class="enfoque-frase">El titular formula el traslado como hecho; el texto atribuye la información a fuentes de inteligencia, cuya identidad y método no pudieron revisarse aquí.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="leve" role="img" aria-label="Sesgo: leve"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="leve">LEVE</span>
+              </div>
+            </li>
+<!-- FIN ENFOQUE MEDIO -->
+<!-- INICIO ENFOQUE MEDIO -->
+<li class="enfoque">
+              <span class="enfoque-medio">El País</span>
+              <p class="enfoque-frase">Centra la pieza en el acuerdo de la Junta y la insuficiencia de lo presentado; distingue la alegación de la conclusión electoral.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="neutral" role="img" aria-label="Sesgo: neutral"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="neutral">NEUTRAL</span>
+              </div>
+            </li>
+<!-- FIN ENFOQUE MEDIO -->
+<!-- INICIO ENFOQUE MEDIO -->
+<li class="enfoque">
+              <span class="enfoque-medio">EDATV</span>
+              <p class="enfoque-frase">Presenta el plan conjunto de PP y Vox para impugnar y pedir una comisión; informa de una iniciativa política, no de una prueba independiente.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="leve" role="img" aria-label="Sesgo: leve"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="leve">LEVE</span>
+              </div>
+            </li>
+<!-- FIN ENFOQUE MEDIO -->
+<!-- INICIO ENFOQUE MEDIO -->
+<li class="enfoque">
+              <span class="enfoque-medio">Libertad Digital</span>
+              <p class="enfoque-frase">El espacio radiofónico plantea «¿se ha pactado algo con Marruecos?» y atribuye a miles de votantes vínculos y ayudas sin acreditarlos en el titular: encuadre marcadamente acusatorio.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="marcado" role="img" aria-label="Sesgo: marcado"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="marcado">MARCADO</span>
+              </div>
+            </li>
+<!-- FIN ENFOQUE MEDIO -->
+          </ul>
+          <p class="etiqueta-bloque">Contraste de datos</p>
+          <!-- INICIO CONTRASTE DATO -->
+          <blockquote class="dato">
+            <span class="dato-cifra">Alcance sin verificar</span>
+            El acuerdo electoral reseñado por EL PAÍS rechazó las quejas tal como fueron presentadas; no valida el relato posterior de ABC sobre tres furgonetas. No se encontró una cifra oficial independiente de electores trasladados ni de impacto electoral.
+            <span class="dato-fuente">Fuente de contraste: <a href="https://elpais.com/espana/elecciones-generales/2026-12-07/la-junta-electoral-de-melilla-rechaza-las-quejas-del-pp-y-vox-por-supuestas-anomalias-en-las-elecciones-del-29-n.html" rel="noopener">Resolución reseñada por EL PAÍS</a></span>
+          </blockquote>
+          <!-- FIN CONTRASTE DATO -->
+        </div>
+      </article>
+      <!-- FIN TARJETA TEMA -->
+<!-- INICIO TARJETA TEMA -->
+      <article class="expediente" aria-labelledby="tema-2-titulo">
+        <div class="expediente-cabecera">
+          <span>EXP. TR0029-02 · España</span>
+          <span class="sello sello--act">ACTUALIZACIÓN</span>
+        </div>
+        <div class="expediente-cuerpo">
+          <h3 id="tema-2-titulo">La Audiencia Nacional deniega la prisión provisional solicitada para Sito Miñanco</h3>
+          <div class="resumen">
+            <p>La Audiencia Nacional rechazó la petición de la Fiscalía de ordenar prisión provisional a Sito Miñanco después de una condena reciente. Según EL PAÍS, el tribunal consideró que no concurrían los presupuestos para acordar esa medida cautelar en este procedimiento.</p>
+<p>La condena aún no es firme, por lo que la decisión actualiza la situación procesal sin resolver el recurso ni el curso de la operación policial informada el día anterior. La negativa a la prisión provisional no equivale a una absolución ni invalida por sí sola la investigación.</p>
+          </div>
+          <p class="etiqueta-bloque">Lo cubren</p>
+          <ul class="chips">
+            <!-- INICIO CHIP MEDIO -->
+<li><a class="chip" href="https://elpais.com/espana/2026-12-08/la-audiencia-nacional-denego-la-peticion-de-la-fiscalia-de-encarcelar-a-minanco-tras-su-ultima-condena-a-17-anos-de-carcel.html" rel="noopener">El País</a></li>
+<!-- FIN CHIP MEDIO -->
+          </ul>
+          <p class="etiqueta-bloque">Enfoque por medio</p>
+          <ul class="enfoques">
+            <!-- INICIO ENFOQUE MEDIO -->
+<li class="enfoque">
+              <span class="enfoque-medio">El País</span>
+              <p class="enfoque-frase">Explica la petición de la Fiscalía, la decisión del tribunal y que la condena no es firme; separa la medida cautelar del fondo del caso.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="neutral" role="img" aria-label="Sesgo: neutral"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="neutral">NEUTRAL</span>
+              </div>
+            </li>
+<!-- FIN ENFOQUE MEDIO -->
+          </ul>
+          <p class="etiqueta-bloque">Contraste de datos</p>
+          <!-- INICIO CONTRASTE DATO -->
+          <blockquote class="dato">
+            <span class="dato-cifra">Estado procesal</span>
+            La información atribuye a la Audiencia Nacional la denegación de la prisión provisional y señala que la condena está recurrida. No se localizó el auto judicial público enlazado para contrastar directamente sus fundamentos.
+            <span class="dato-fuente">Fuente de contraste: <a href="https://elpais.com/espana/2026-12-08/la-audiencia-nacional-denego-la-peticion-de-la-fiscalia-de-encarcelar-a-minanco-tras-su-ultima-condena-a-17-anos-de-carcel.html" rel="noopener">EL PAÍS, información judicial</a></span>
+          </blockquote>
+          <!-- FIN CONTRASTE DATO -->
+        </div>
+      </article>
+      <!-- FIN TARJETA TEMA -->
+<!-- INICIO TARJETA TEMA -->
+      <article class="expediente" aria-labelledby="tema-3-titulo">
+        <div class="expediente-cabecera">
+          <span>EXP. TR0029-03 · España</span>
+          <span class="sello">NUEVO</span>
+        </div>
+        <div class="expediente-cuerpo">
+          <h3 id="tema-3-titulo">Marlaska renuncia al escaño y vuelve a la carrera judicial</h3>
+          <div class="resumen">
+            <p>Fernando Grande-Marlaska renunció a recoger su acta de diputado y se reincorporará a la carrera judicial, según EL PAÍS. El artículo indica que regresará a su plaza en la Audiencia Nacional tras su etapa en servicios especiales vinculada a la Presidencia del Tribunal Supremo.</p>
+<p>La cobertura de El Mundo usa en el titular «el final de la escapada» y «abrasado», mientras EDATV destaca su salida del Gobierno y la vincula en el encabezado con el Supremo. Esas fórmulas describen el encuadre editorial; el destino de reincorporación señalado por EL PAÍS es la Audiencia Nacional.</p>
+          </div>
+          <p class="etiqueta-bloque">Lo cubren</p>
+          <ul class="chips">
+            <!-- INICIO CHIP MEDIO -->
+<li><a class="chip" href="https://elpais.com/espana/2026-12-07/marlaska-renuncia-a-recoger-el-acta-de-diputado-y-volvera-a-la-carrera-judicial.html" rel="noopener">El País</a></li>
+<!-- FIN CHIP MEDIO -->
+<!-- INICIO CHIP MEDIO -->
+<li><a class="chip" href="https://www.elmundo.es/espana/2026/12/08/6b12d67dfc6c83aa778b457e.html" rel="noopener">El Mundo</a></li>
+<!-- FIN CHIP MEDIO -->
+<!-- INICIO CHIP MEDIO -->
+<li><a class="chip" href="https://edatv.news/politica/marlaska-renuncia-acta-diputado-incorporara-tribunal-supremo-tras-abandonar-gobierno" rel="noopener">EDATV</a></li>
+<!-- FIN CHIP MEDIO -->
+          </ul>
+          <p class="etiqueta-bloque">Enfoque por medio</p>
+          <ul class="enfoques">
+            <!-- INICIO ENFOQUE MEDIO -->
+<li class="enfoque">
+              <span class="enfoque-medio">El País</span>
+              <p class="enfoque-frase">Titula con la renuncia y el regreso a la carrera; detalla la situación administrativa y la vuelta a su plaza judicial.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="neutral" role="img" aria-label="Sesgo: neutral"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="neutral">NEUTRAL</span>
+              </div>
+            </li>
+<!-- FIN ENFOQUE MEDIO -->
+<!-- INICIO ENFOQUE MEDIO -->
+<li class="enfoque">
+              <span class="enfoque-medio">El Mundo</span>
+              <p class="enfoque-frase">El titular «El final de la escapada…» y «abrasado» valora negativamente su etapa; el texto completo no estuvo accesible para comprobar matices.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="marcado" role="img" aria-label="Sesgo: marcado"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="marcado">MARCADO</span>
+              </div>
+            </li>
+<!-- FIN ENFOQUE MEDIO -->
+<!-- INICIO ENFOQUE MEDIO -->
+<li class="enfoque">
+              <span class="enfoque-medio">EDATV</span>
+              <p class="enfoque-frase">El encabezado enfatiza su salida y afirma que se incorporará al Supremo; el cuerpo añade críticas a su gestión.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="marcado" role="img" aria-label="Sesgo: marcado"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="marcado">MARCADO</span>
+              </div>
+            </li>
+<!-- FIN ENFOQUE MEDIO -->
+          </ul>
+          <p class="etiqueta-bloque">Contraste de datos</p>
+          <!-- INICIO CONTRASTE DATO -->
+          <blockquote class="dato">
+            <span class="dato-cifra">Destino judicial</span>
+            EL PAÍS informa de que Marlaska volverá a su plaza en la Audiencia Nacional. El titular de EDATV lo asocia al Tribunal Supremo; no se encontró en esta consulta una resolución oficial de reincorporación que permita cotejar ambos detalles.
+            <span class="dato-fuente">Fuente de contraste: <a href="https://elpais.com/espana/2026-12-07/marlaska-renuncia-a-recoger-el-acta-de-diputado-y-volvera-a-la-carrera-judicial.html" rel="noopener">EL PAÍS, información sobre su reincorporación</a></span>
+          </blockquote>
+          <!-- FIN CONTRASTE DATO -->
+        </div>
+      </article>
+      <!-- FIN TARJETA TEMA -->
+<!-- INICIO TARJETA TEMA -->
+      <article class="expediente" aria-labelledby="tema-4-titulo">
+        <div class="expediente-cabecera">
+          <span>EXP. TR0029-04 · España</span>
+          <span class="sello">NUEVO</span>
+        </div>
+        <div class="expediente-cuerpo">
+          <h3 id="tema-4-titulo">El PP pide información anticipada para el traspaso de funciones</h3>
+          <div class="resumen">
+            <p>El PP entregó al Gobierno un documento de diez páginas, organizado en ocho áreas, para solicitar información antes del traspaso. Entre sus peticiones figura conocer de antemano las decisiones que el Ejecutivo en funciones llevará al Consejo de Ministros y recibir una relación de los cien mayores perceptores de fondos europeos.</p>
+<p>La petición no equivale a una respuesta del Gobierno ni acredita irregularidades en el reparto de fondos. EL PAÍS detalla el contenido del documento; El Mundo resume el apartado de beneficiarios con la palabra «agraciados», que introduce una valoración.</p>
+          </div>
+          <p class="etiqueta-bloque">Lo cubren</p>
+          <ul class="chips">
+            <!-- INICIO CHIP MEDIO -->
+<li><a class="chip" href="https://elpais.com/espana/elecciones-generales/2026-12-07/el-pp-exige-a-sanchez-conocer-de-antemano-las-decisiones-que-llevara-en-funciones-al-consejo-de-ministros.html" rel="noopener">El País</a></li>
+<!-- FIN CHIP MEDIO -->
+<!-- INICIO CHIP MEDIO -->
+<li><a class="chip" href="https://www.elmundo.es/espana/2026/12/07/6b16d3ba21efa0cf278b4576.html" rel="noopener">El Mundo</a></li>
+<!-- FIN CHIP MEDIO -->
+          </ul>
+          <p class="etiqueta-bloque">Enfoque por medio</p>
+          <ul class="enfoques">
+            <!-- INICIO ENFOQUE MEDIO -->
+<li class="enfoque">
+              <span class="enfoque-medio">El País</span>
+              <p class="enfoque-frase">Describe las diez páginas y las áreas de información solicitadas, y distingue las demandas del PP de datos ya entregados.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="neutral" role="img" aria-label="Sesgo: neutral"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="neutral">NEUTRAL</span>
+              </div>
+            </li>
+<!-- FIN ENFOQUE MEDIO -->
+<!-- INICIO ENFOQUE MEDIO -->
+<li class="enfoque">
+              <span class="enfoque-medio">El Mundo</span>
+              <p class="enfoque-frase">Reduce el foco a los cien mayores destinatarios y usa «agraciados», un término valorativo; el artículo completo no estuvo accesible.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="leve" role="img" aria-label="Sesgo: leve"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="leve">LEVE</span>
+              </div>
+            </li>
+<!-- FIN ENFOQUE MEDIO -->
+          </ul>
+          <p class="etiqueta-bloque">Contraste de datos</p>
+          <!-- INICIO CONTRASTE DATO -->
+          <blockquote class="dato">
+            <span class="dato-cifra">10 páginas · 8 áreas · 100 perceptores</span>
+            El documento presentado por el PP solicita una lista de cien perceptores; no identifica por sí mismo a los beneficiarios ni cuantifica fondos cobrados.
+            <span class="dato-fuente">Fuente de contraste: <a href="https://descargables.elpais.com/peticiones_PP_Gobierno_traspaso_poderes.pdf" rel="noopener">Documento de peticiones del PP, reproducido por EL PAÍS</a></span>
+          </blockquote>
+          <!-- FIN CONTRASTE DATO -->
+        </div>
+      </article>
+      <!-- FIN TARJETA TEMA -->
+    </div>
+  </section>
+  <!-- FIN SECTOR -->
+
+  <!-- ===================== SECTOR: INTERNACIONAL ===================== -->
+  <!-- INICIO SECTOR -->
+  <section class="seccion" id="internacional" aria-labelledby="t-internacional">
+    <div class="cabecera-sector">
+      <span class="codigo">SECTOR 02</span>
+      <h2 id="t-internacional">Internacional</h2>
+    </div>
+
+    <div class="lista-temas">
+<!-- INICIO TARJETA TEMA -->
+      <article class="expediente" aria-labelledby="tema-5-titulo">
+        <div class="expediente-cabecera">
+          <span>EXP. TR0029-05 · Internacional</span>
+          <span class="sello">NUEVO</span>
+        </div>
+        <div class="expediente-cuerpo">
+          <h3 id="tema-5-titulo">Malasia reanuda la búsqueda submarina del vuelo MH370</h3>
+          <div class="resumen">
+            <p>Malasia ha reanudado en el Índico la búsqueda del vuelo MH370, desaparecido en 2014. La operación se centra en una zona priorizada y el acuerdo con la empresa contratada prevé hasta 60 días acumulados de rastreo, sujetos a las condiciones del mar y el tiempo.</p>
+<p>La aeronave de Malaysia Airlines llevaba 239 personas; doce años después, el paradero del avión sigue sin determinarse. El nuevo operativo se plantea con pago condicionado a encontrar restos, según la información de la agencia estatal Bernama.</p>
+          </div>
+          <p class="etiqueta-bloque">Lo cubren</p>
+          <ul class="chips">
+            <!-- INICIO CHIP MEDIO -->
+<li><a class="chip" href="https://www.bbc.com/mundo/articles/c9p83dln0152o?at_medium=RSS&amp;at_campaign=rss" rel="noopener">BBC Mundo</a></li>
+<!-- FIN CHIP MEDIO -->
+<!-- INICIO CHIP MEDIO -->
+<li><a class="chip" href="https://as.com/actualidad/sociedad/reabren-el-caso-del-mayor-misterio-de-la-aviacion-el-vuelo-desaparecido-mh370-de-malasia-f202612-n/" rel="noopener">AS</a></li>
+<!-- FIN CHIP MEDIO -->
+          </ul>
+          <p class="etiqueta-bloque">Enfoque por medio</p>
+          <ul class="enfoques">
+            <!-- INICIO ENFOQUE MEDIO -->
+<li class="enfoque">
+              <span class="enfoque-medio">BBC Mundo</span>
+              <p class="enfoque-frase">Explica por qué se retoma la búsqueda más de una década después; en esta ejecución solo se pudo revisar el titular y el extracto RSS.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="neutral" role="img" aria-label="Sesgo: neutral"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="neutral">NEUTRAL</span>
+              </div>
+            </li>
+<!-- FIN ENFOQUE MEDIO -->
+<!-- INICIO ENFOQUE MEDIO -->
+<li class="enfoque">
+              <span class="enfoque-medio">AS</span>
+              <p class="enfoque-frase">Presenta la reanudación como regreso a un caso sin resolver y usa «mayor misterio» como énfasis narrativo; el texto informa del operativo.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="leve" role="img" aria-label="Sesgo: leve"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="leve">LEVE</span>
+              </div>
+            </li>
+<!-- FIN ENFOQUE MEDIO -->
+          </ul>
+          <p class="etiqueta-bloque">Contraste de datos</p>
+          <!-- INICIO CONTRASTE DATO -->
+          <blockquote class="dato">
+            <span class="dato-cifra">Hasta 60 días de rastreo</span>
+            Bernama atribuye al Ministerio de Transporte de Malasia un operativo de 60 días acumulados, condicionado por el clima y el estado del mar, con modalidad de pago si se localizan restos. AP sitúa en 239 las personas a bordo.
+            <span class="dato-fuente">Fuentes de contraste: <a href="https://web26.bernama.com/en/general/news.php?id=2645100" rel="noopener">Bernama, con datos del Ministerio de Transporte de Malasia</a> · <a href="https://apnews.com/article/1ba20b82f0414e09cc45005ec6c8473d" rel="noopener">AP, pasajeros a bordo</a></span>
+          </blockquote>
+          <!-- FIN CONTRASTE DATO -->
+        </div>
+      </article>
+      <!-- FIN TARJETA TEMA -->
+    </div>
+  </section>
+  <!-- FIN SECTOR -->
+
+  <!-- ===================== SECTOR: EE. UU. ===================== -->
+  <!-- INICIO SECTOR -->
+  <section class="seccion" id="eeuu" aria-labelledby="t-eeuu">
+    <div class="cabecera-sector">
+      <span class="codigo">SECTOR 03</span>
+      <h2 id="t-eeuu">EE. UU.</h2>
+    </div>
+
+    <div class="lista-temas">
+<!-- INICIO TARJETA TEMA -->
+      <article class="expediente" aria-labelledby="tema-6-titulo">
+        <div class="expediente-cabecera">
+          <span>EXP. TR0029-06 · EE. UU.</span>
+          <span class="sello">NUEVO</span>
+        </div>
+        <div class="expediente-cuerpo">
+          <h3 id="tema-6-titulo">Trump amenaza con retirar tropas de Europa y reducir la ayuda a Ucrania</h3>
+          <div class="resumen">
+            <p>Donald Trump condicionó una posible retirada de tropas estadounidenses de Europa y una reducción de la ayuda a Ucrania a que los demócratas fuercen un cierre del Gobierno federal. EL PAÍS presenta la declaración como una amenaza ligada a la negociación presupuestaria.</p>
+<p>La pieza no informa de una orden ejecutiva ni de movimientos ya iniciados; la medida aparece como condicional. La diferencia entre una amenaza política y una decisión ejecutada es central para interpretar el alcance inmediato del anuncio.</p>
+          </div>
+          <p class="etiqueta-bloque">Lo cubren</p>
+          <ul class="chips">
+            <!-- INICIO CHIP MEDIO -->
+<li><a class="chip" href="https://elpais.com/us/2026-12-07/trump-amenaza-con-retirar-las-tropas-de-europa-y-reducir-la-ayuda-a-ucrania-si-los-democratas-fuerzan-el-cierre-del-gobierno.html" rel="noopener">El País</a></li>
+<!-- FIN CHIP MEDIO -->
+          </ul>
+          <p class="etiqueta-bloque">Enfoque por medio</p>
+          <ul class="enfoques">
+            <!-- INICIO ENFOQUE MEDIO -->
+<li class="enfoque">
+              <span class="enfoque-medio">El País</span>
+              <p class="enfoque-frase">El titular mantiene la condición explícita y relaciona tropas y ayuda con el posible cierre; el cuerpo atribuye la amenaza a Trump.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="neutral" role="img" aria-label="Sesgo: neutral"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="neutral">NEUTRAL</span>
+              </div>
+            </li>
+<!-- FIN ENFOQUE MEDIO -->
+          </ul>
+          <p class="etiqueta-bloque">Contraste de datos</p>
+          <!-- INICIO CONTRASTE DATO -->
+          <blockquote class="dato">
+            <span class="dato-cifra">Anuncio condicional</span>
+            La cobertura describe una amenaza vinculada a un posible cierre presupuestario; no cita una orden formal de retirada ni una reducción de ayuda ya aplicada.
+            <span class="dato-fuente">Fuente de contraste: <a href="https://elpais.com/us/2026-12-07/trump-amenaza-con-retirar-las-tropas-de-europa-y-reducir-la-ayuda-a-ucrania-si-los-democratas-fuerzan-el-cierre-del-gobierno.html" rel="noopener">EL PAÍS, cobertura de las declaraciones</a></span>
+          </blockquote>
+          <!-- FIN CONTRASTE DATO -->
+        </div>
+      </article>
+      <!-- FIN TARJETA TEMA -->
+    </div>
+  </section>
+  <!-- FIN SECTOR -->
+
+  <!-- ===================== SECTOR: VENEZUELA Y LATINOAMÉRICA ===================== -->
+  <!-- INICIO SECTOR -->
+  <section class="seccion" id="latam" aria-labelledby="t-latam">
+    <div class="cabecera-sector">
+      <span class="codigo">SECTOR 04</span>
+      <h2 id="t-latam">Venezuela y Latinoamérica</h2>
+    </div>
+
+    <div class="lista-temas">
+<!-- INICIO TARJETA TEMA -->
+      <article class="expediente" aria-labelledby="tema-7-titulo">
+        <div class="expediente-cabecera">
+          <span>EXP. TR0029-07 · Venezuela y Latinoamérica</span>
+          <span class="sello">NUEVO</span>
+        </div>
+        <div class="expediente-cuerpo">
+          <h3 id="tema-7-titulo">La inflación anual de Colombia sube al 6,62% en noviembre</h3>
+          <div class="resumen">
+            <p>El índice de precios al consumidor de Colombia aumentó un 0,37% en noviembre y acumuló un 6,33% desde enero; la variación interanual llegó al 6,62%, frente al 6,30% de octubre. EL PAÍS enlaza el repunte con la negociación del salario mínimo para 2027.</p>
+<p>El dato sirve como referencia para esa negociación, pero no determina por sí solo el aumento final del salario mínimo. La cifra anual está redondeada a 6,6% en el titular; el boletín oficial publica el valor con dos decimales.</p>
+          </div>
+          <p class="etiqueta-bloque">Lo cubren</p>
+          <ul class="chips">
+            <!-- INICIO CHIP MEDIO -->
+<li><a class="chip" href="https://elpais.com/america-colombia/2026-12-07/la-inflacion-acelera-hasta-el-66-anual-y-marca-el-piso-del-alza-del-salario-minimo-en-colombia.html" rel="noopener">El País</a></li>
+<!-- FIN CHIP MEDIO -->
+          </ul>
+          <p class="etiqueta-bloque">Enfoque por medio</p>
+          <ul class="enfoques">
+            <!-- INICIO ENFOQUE MEDIO -->
+<li class="enfoque">
+              <span class="enfoque-medio">El País</span>
+              <p class="enfoque-frase">Enmarca el 6,6% anual como referencia para la subida del salario mínimo; presenta el vínculo como contexto de negociación, no como decisión aprobada.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="leve" role="img" aria-label="Sesgo: leve"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="leve">LEVE</span>
+              </div>
+            </li>
+<!-- FIN ENFOQUE MEDIO -->
+          </ul>
+          <p class="etiqueta-bloque">Contraste de datos</p>
+          <!-- INICIO CONTRASTE DATO -->
+          <blockquote class="dato">
+            <span class="dato-cifra">6,62% interanual</span>
+            DANE registra 0,37% mensual en noviembre, 6,33% acumulado en 2026 y 6,62% interanual, frente al 6,30% de octubre.
+            <span class="dato-fuente">Fuente de contraste: <a href="https://www.dane.gov.co/files/operaciones/IPC/nov2026/bol-IPC-nov2026.pdf#page=1" rel="noopener">DANE, boletín del IPC de noviembre de 2026</a></span>
+          </blockquote>
+          <!-- FIN CONTRASTE DATO -->
+        </div>
+      </article>
+      <!-- FIN TARJETA TEMA -->
+    </div>
+  </section>
+  <!-- FIN SECTOR -->
+
+  <!-- ===================== SECTOR: DEPORTES ===================== -->
+  <!-- INICIO SECTOR -->
+  <section class="seccion" id="deportes" aria-labelledby="t-deportes">
+    <div class="cabecera-sector">
+      <span class="codigo">SECTOR 05</span>
+      <h2 id="t-deportes">Deportes</h2>
+    </div>
+    <div class="lista-temas">
+<!-- INICIO TARJETA TEMA -->
+      <article class="expediente" aria-labelledby="tema-8-titulo">
+        <div class="expediente-cabecera">
+          <span>EXP. TR0029-08 · Deportes</span>
+          <span class="sello">NUEVO</span>
+        </div>
+        <div class="expediente-cuerpo">
+          <h3 id="tema-8-titulo">España sub-17 elimina a Argentina en los penaltis y pasa a semifinales</h3>
+          <div class="resumen">
+            <p>España remontó un 0-2 ante Argentina, empató 2-2 con dos goles de cabeza en el tramo final y ganó 4-3 en la tanda de penaltis. El portero Guille Ponce detuvo dos lanzamientos y la selección se clasificó para las semifinales del Mundial sub-17.</p>
+<p>La información oficial de FIFA confirma el resultado y el pase. Los relatos de ABC y Marca ponen el acento en la remontada; AS convierte la actuación del guardameta en el eje del titular.</p>
+          </div>
+          <p class="etiqueta-bloque">Lo cubren</p>
+          <ul class="chips">
+            <!-- INICIO CHIP MEDIO -->
+<li><a class="chip" href="https://www.abc.es/deportes/futbol/espana-tambien-tumba-argentina-heroica-sub17-semifinales-mundial-penaltis-20261207194322-nt.html" rel="noopener">ABC</a></li>
+<!-- FIN CHIP MEDIO -->
+<!-- INICIO CHIP MEDIO -->
+<li><a class="chip" href="https://as.com/futbol/seleccion/ponce-mete-a-espana-en-semifinales-f202612-n/" rel="noopener">AS</a></li>
+<!-- FIN CHIP MEDIO -->
+<!-- INICIO CHIP MEDIO -->
+<li><a class="chip" href="https://www.marca.com/futbol/seleccion/2026/12/07/secreto-mejor-guardado-espana-argentina-paro-juego-cuatro-tanda-penaltis.html" rel="noopener">Marca</a></li>
+<!-- FIN CHIP MEDIO -->
+          </ul>
+          <p class="etiqueta-bloque">Enfoque por medio</p>
+          <ul class="enfoques">
+            <!-- INICIO ENFOQUE MEDIO -->
+<li class="enfoque">
+              <span class="enfoque-medio">ABC</span>
+              <p class="enfoque-frase">Usa «a la heroica» y destaca la remontada, el 0-2 y el pase; tono épico propio de la crónica deportiva.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="leve" role="img" aria-label="Sesgo: leve"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="leve">LEVE</span>
+              </div>
+            </li>
+<!-- FIN ENFOQUE MEDIO -->
+<!-- INICIO ENFOQUE MEDIO -->
+<li class="enfoque">
+              <span class="enfoque-medio">AS</span>
+              <p class="enfoque-frase">Titula «Ponce mete a España» y concentra el relato en el portero; el texto recoge también la remontada colectiva.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="leve" role="img" aria-label="Sesgo: leve"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="leve">LEVE</span>
+              </div>
+            </li>
+<!-- FIN ENFOQUE MEDIO -->
+<!-- INICIO ENFOQUE MEDIO -->
+<li class="enfoque">
+              <span class="enfoque-medio">Marca</span>
+              <p class="enfoque-frase">El titular «no hay más imágenes para ti» y «gran secreto» dramatiza la preparación y el desenlace; el cuerpo describe la tanda.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="marcado" role="img" aria-label="Sesgo: marcado"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="marcado">MARCADO</span>
+              </div>
+            </li>
+<!-- FIN ENFOQUE MEDIO -->
+          </ul>
+          <p class="etiqueta-bloque">Contraste de datos</p>
+          <!-- INICIO CONTRASTE DATO -->
+          <blockquote class="dato">
+            <span class="dato-cifra">2-2 · 4-3 en penaltis</span>
+            FIFA confirma el empate al final del tiempo reglamentario y la victoria española por 4-3 en la tanda, que dio el pase a semifinales.
+            <span class="dato-fuente">Fuente de contraste: <a href="https://www.youtube.com/watch?v=Ul8D8NgLeX4" rel="noopener">FIFA, resumen oficial del partido</a></span>
+          </blockquote>
+          <!-- FIN CONTRASTE DATO -->
+        </div>
+      </article>
+      <!-- FIN TARJETA TEMA -->
+    </div>
+  </section>
+  <!-- FIN SECTOR -->
+
+  <!-- ===================== SECTOR: ESPECTÁCULOS ===================== -->
+  <!-- INICIO SECTOR -->
+  <section class="seccion" id="espectaculos" aria-labelledby="t-espectaculos">
+    <div class="cabecera-sector">
+      <span class="codigo">SECTOR 06</span>
+      <h2 id="t-espectaculos">Espectáculos</h2>
+    </div>
+    <div class="lista-temas">
+<!-- INICIO TARJETA TEMA -->
+      <article class="expediente" aria-labelledby="tema-9-titulo">
+        <div class="expediente-cabecera">
+          <span>EXP. TR0029-09 · Espectáculos</span>
+          <span class="sello">NUEVO</span>
+        </div>
+        <div class="expediente-cuerpo">
+          <h3 id="tema-9-titulo">La película española La bola negra logra siete nominaciones a los Globos de Oro</h3>
+          <div class="resumen">
+            <p>La bola negra obtuvo siete nominaciones a la 84.ª edición de los Globos de Oro, incluidas las categorías de película dramática, película de habla no inglesa, dirección y guion. La ceremonia está anunciada para el 10 de enero de 2027.</p>
+<p>EL PAÍS destaca el resultado español; BBC Mundo ofrece la lista y E! News centra su pieza en las omisiones y sorpresas. Son nominaciones anunciadas: todavía no hay premios concedidos.</p>
+          </div>
+          <p class="etiqueta-bloque">Lo cubren</p>
+          <ul class="chips">
+            <!-- INICIO CHIP MEDIO -->
+<li><a class="chip" href="https://elpais.com/us/entretenimiento/2026-12-07/nominaciones-a-los-globos-de-oro-2027.html" rel="noopener">El País</a></li>
+<!-- FIN CHIP MEDIO -->
+<!-- INICIO CHIP MEDIO -->
+<li><a class="chip" href="https://www.bbc.com/mundo/articles/c54gnwnj7lp7o?at_medium=RSS&amp;at_campaign=rss" rel="noopener">BBC Mundo</a></li>
+<!-- FIN CHIP MEDIO -->
+<!-- INICIO CHIP MEDIO -->
+<li><a class="chip" href="https://www.eonline.com/news/1438622/golden-globes-2027-nominations-snubs-and-surprises?cmpid=rss-syndicate-genericrss-us-top_stories" rel="noopener">E! News</a></li>
+<!-- FIN CHIP MEDIO -->
+          </ul>
+          <p class="etiqueta-bloque">Enfoque por medio</p>
+          <ul class="enfoques">
+            <!-- INICIO ENFOQUE MEDIO -->
+<li class="enfoque">
+              <span class="enfoque-medio">El País</span>
+              <p class="enfoque-frase">Subraya las siete nominaciones de la película y su presencia en categorías principales; tono celebratorio, sin confundirlas con premios.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="leve" role="img" aria-label="Sesgo: leve"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="leve">LEVE</span>
+              </div>
+            </li>
+<!-- FIN ENFOQUE MEDIO -->
+<!-- INICIO ENFOQUE MEDIO -->
+<li class="enfoque">
+              <span class="enfoque-medio">BBC Mundo</span>
+              <p class="enfoque-frase">Presenta una lista de nominados con una pregunta dirigida al público; enfoque informativo y de consulta.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="neutral" role="img" aria-label="Sesgo: neutral"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="neutral">NEUTRAL</span>
+              </div>
+            </li>
+<!-- FIN ENFOQUE MEDIO -->
+<!-- INICIO ENFOQUE MEDIO -->
+<li class="enfoque">
+              <span class="enfoque-medio">E! News</span>
+              <p class="enfoque-frase">Organiza la cobertura alrededor de «snubs and surprises», privilegiando las ausencias y reacciones de celebridades.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="leve" role="img" aria-label="Sesgo: leve"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="leve">LEVE</span>
+              </div>
+            </li>
+<!-- FIN ENFOQUE MEDIO -->
+          </ul>
+          <p class="etiqueta-bloque">Contraste de datos</p>
+          <!-- INICIO CONTRASTE DATO -->
+          <blockquote class="dato">
+            <span class="dato-cifra">7 nominaciones</span>
+            La lista oficial de la Asociación de la Prensa Extranjera de Hollywood confirma siete candidaturas de La bola negra; son nominaciones, no victorias.
+            <span class="dato-fuente">Fuente de contraste: <a href="https://goldenglobes.com/articles/nominations-announced-for-84th-annual-golden-globes/" rel="noopener">Globos de Oro, lista oficial de nominaciones</a></span>
+          </blockquote>
+          <!-- FIN CONTRASTE DATO -->
+        </div>
+      </article>
+      <!-- FIN TARJETA TEMA -->
+    </div>
+  </section>
+  <!-- FIN SECTOR -->
+
+  <!-- ===================== SECTOR: OTROS ===================== -->
+  <!-- INICIO SECTOR -->
+  <section class="seccion" id="otros" aria-labelledby="t-otros">
+    <div class="cabecera-sector">
+      <span class="codigo">SECTOR 07</span>
+      <h2 id="t-otros">Otros</h2>
+    </div>
+    <div class="lista-temas">
+<!-- INICIO TARJETA TEMA -->
+      <article class="expediente" aria-labelledby="tema-10-titulo">
+        <div class="expediente-cabecera">
+          <span>EXP. TR0029-10 · Otros</span>
+          <span class="sello">NUEVO</span>
+        </div>
+        <div class="expediente-cuerpo">
+          <h3 id="tema-10-titulo">El telescopio espacial Roman publica sus primeras imágenes</h3>
+          <div class="resumen">
+            <p>La NASA difundió las primeras imágenes del telescopio espacial Nancy Grace Roman, con vistas de prueba de campos estelares y galaxias. La agencia presenta la publicación como una demostración inicial del observatorio y de sus instrumentos, antes de su programa científico principal.</p>
+<p>La nota oficial indica que la imagen de mayor tamaño supera los 10.000 millones de píxeles. ABC y BBC Mundo destacan la amplitud de las vistas y el potencial futuro del telescopio; las imágenes iniciales no equivalen por sí mismas a nuevos descubrimientos.</p>
+          </div>
+          <p class="etiqueta-bloque">Lo cubren</p>
+          <ul class="chips">
+            <!-- INICIO CHIP MEDIO -->
+<li><a class="chip" href="https://www.abc.es/ciencia/primeras-imagenes-telescopio-roman-20261207162946-nt.html" rel="noopener">ABC</a></li>
+<!-- FIN CHIP MEDIO -->
+<!-- INICIO CHIP MEDIO -->
+<li><a class="chip" href="https://www.bbc.com/mundo/articles/cmy861e5jye7o?at_medium=RSS&amp;at_campaign=rss" rel="noopener">BBC Mundo</a></li>
+<!-- FIN CHIP MEDIO -->
+          </ul>
+          <p class="etiqueta-bloque">Enfoque por medio</p>
+          <ul class="enfoques">
+            <!-- INICIO ENFOQUE MEDIO -->
+<li class="enfoque">
+              <span class="enfoque-medio">ABC</span>
+              <p class="enfoque-frase">Elige la promesa «descubriremos lo que ni siquiera sabíamos» y enfatiza la capacidad futura; el texto contextualiza las primeras imágenes.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="leve" role="img" aria-label="Sesgo: leve"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="leve">LEVE</span>
+              </div>
+            </li>
+<!-- FIN ENFOQUE MEDIO -->
+<!-- INICIO ENFOQUE MEDIO -->
+<li class="enfoque">
+              <span class="enfoque-medio">BBC Mundo</span>
+              <p class="enfoque-frase">Abre con «es realmente emocionante» y centra la pieza en la reacción y las vistas iniciales; el texto completo no estuvo accesible aquí.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="leve" role="img" aria-label="Sesgo: leve"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="leve">LEVE</span>
+              </div>
+            </li>
+<!-- FIN ENFOQUE MEDIO -->
+          </ul>
+          <p class="etiqueta-bloque">Contraste de datos</p>
+          <!-- INICIO CONTRASTE DATO -->
+          <blockquote class="dato">
+            <span class="dato-cifra">Más de 10.000 millones de píxeles</span>
+            La NASA describe siete vistas iniciales y una imagen que supera los 10.000 millones de píxeles. Se trata de imágenes de puesta en servicio, no de un hallazgo científico anunciado.
+            <span class="dato-fuente">Fuente de contraste: <a href="https://www.nasa.gov/news-release/nasa-releases-first-images-from-nancy-grace-roman-space-telescope/" rel="noopener">NASA, comunicado de primeras imágenes</a></span>
+          </blockquote>
+          <!-- FIN CONTRASTE DATO -->
+        </div>
+      </article>
+      <!-- FIN TARJETA TEMA -->
+    </div>
+  </section>
+  <!-- FIN SECTOR -->
+
+  <!-- ===================== PIE ===================== -->
+  <footer class="panel pie">
+    <h2>Medios no disponibles hoy</h2>
+    <ul>
+      <!-- INICIO MEDIO NO DISPONIBLE -->
+<li>ESPN Deportes: portada HTTP 202, sin titulares utilizables.</li>
+<!-- FIN MEDIO NO DISPONIBLE -->
+<!-- INICIO MEDIO NO DISPONIBLE -->
+<li>CNN: el RSS terminó con EOF en TLS y la portada no mostró titulares editoriales.</li>
+<!-- FIN MEDIO NO DISPONIBLE -->
+<!-- INICIO MEDIO NO DISPONIBLE -->
+<li>Líder en Deportes: el feed y la portada respondieron HTTP 520.</li>
+<!-- FIN MEDIO NO DISPONIBLE -->
+<!-- INICIO MEDIO NO DISPONIBLE -->
+<li>Fox Sports México: error de resolución DNS en la portada.</li>
+<!-- FIN MEDIO NO DISPONIBLE -->
+    </ul>
+
+    <p class="pie-datos">
+      Generado: <strong>08.12.26 07:02 h</strong><br>
+      Transmisión: <strong>TR-0029</strong> · Temas: <strong>10</strong> · Medios consultados: <strong>12 de 16</strong>
+    </p>
+
+    <a class="boton" href="index.html">Archivo de transmisiones</a>
+  </footer>
+
+</main>
+
+<script>
+(function () {
+  /* Reloj de lectura: solo decorativo, con protección por si falla */
+  var reloj = document.getElementById('reloj');
+  if (!reloj) return;
+  function actualizar() {
+    try {
+      reloj.textContent = new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+    } catch (e) {
+      reloj.textContent = '--:--';
+    }
+  }
+  actualizar();
+  setInterval(actualizar, 30000);
+})();
+</script>
+</body>
+</html>
