@@ -1,0 +1,1497 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transmisión Rebelde · Informe diario TR-0030 | 09.12.26</title>
+<meta name="description" content="Parte diario de prensa en español: lo esencial, temas por sector y contraste de medios.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Share+Tech+Mono&family=VT323&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================
+   TRANSMISIÓN REBELDE · plantilla de informe diario
+   Paleta en tokens. Mobile-first. Sin imágenes externas.
+   ========================================================== */
+:root {
+  --space: #06070a;
+  --panel: #101318;
+  --panel-2: #161a21;
+  --metal: #2c3139;
+  --rivet: #5d6570;
+  --orange: #ff7a1a;
+  --orange-soft: #ffa15c;
+  --bone: #ece4cf;
+  --bone-dim: #b8b09d;
+  --amber: #ffb23a;
+  --amber-dim: #8c6016;
+  --alert: #ff3b30;
+  --grid: rgba(255, 178, 58, 0.14);
+  --gutter: 16px;
+  --display: "Saira Stencil One", "Arial Narrow", Impact, sans-serif;
+  --mono: "Share Tech Mono", ui-monospace, Menlo, Consolas, monospace;
+  --readout: "VT323", "Share Tech Mono", monospace;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html { -webkit-text-size-adjust: 100%; background: var(--space); }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 120% 60% at 50% -10%, rgba(255, 122, 26, 0.10), transparent 60%),
+    radial-gradient(ellipse 100% 50% at 50% 110%, rgba(255, 178, 58, 0.08), transparent 70%),
+    var(--space);
+  color: var(--bone);
+  font-family: var(--mono);
+  font-size: 16px;
+  line-height: 1.55;
+  overflow-x: hidden;
+}
+
+/* Grano analógico (SVG en línea) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.55;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* Líneas de escaneo CRT muy suaves */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 49;
+  background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0) 0 2px, rgba(0, 0, 0, 0.16) 2px 3px);
+  opacity: 0.4;
+}
+
+/* Campo de estrellas lento */
+.stars {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: -300px;
+  height: calc(100% + 300px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.35;
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, #fff, transparent),
+    radial-gradient(1px 1px at 58% 42%, #ffe2b0, transparent),
+    radial-gradient(1.5px 1.5px at 81% 9%, #fff, transparent),
+    radial-gradient(1px 1px at 33% 73%, #ffd9a0, transparent),
+    radial-gradient(1px 1px at 92% 66%, #fff, transparent),
+    radial-gradient(1px 1px at 4% 88%, #fff, transparent);
+  background-size: 260px 260px;
+  animation: deriva 140s linear infinite;
+}
+@keyframes deriva {
+  from { transform: translateY(0); }
+  to { transform: translateY(300px); }
+}
+
+.wrap {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 12px var(--gutter) 40px;
+}
+
+/* ---------- Señal entrante (arranque) ---------- */
+.boot {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: var(--space);
+  display: flex;
+  align-items: center;
+  padding: 24px var(--gutter);
+  pointer-events: none;
+  animation: fuera 0.6s ease 2.3s forwards;
+}
+.boot-bloque {
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  font-family: var(--readout);
+  font-size: 22px;
+  color: var(--amber);
+  text-shadow: 0 0 8px rgba(255, 178, 58, 0.5);
+}
+.boot-bloque p {
+  margin: 0 0 4px;
+  opacity: 0;
+  animation: aparece 0.2s steps(2, end) forwards;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.boot-bloque p:nth-child(1) { animation-delay: 0.1s; }
+.boot-bloque p:nth-child(2) { animation-delay: 0.5s; }
+.boot-bloque p:nth-child(3) { animation-delay: 0.9s; }
+.boot-bloque p:nth-child(4) { animation-delay: 1.3s; }
+.boot-bloque p:nth-child(5) { animation-delay: 1.7s; color: var(--orange); }
+.boot-barra {
+  height: 8px;
+  margin-top: 14px;
+  border: 1px solid var(--amber-dim);
+  overflow: hidden;
+}
+.boot-barra i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--amber);
+  animation: llena 1.7s linear 0.1s forwards;
+}
+@keyframes aparece { to { opacity: 1; } }
+@keyframes llena { to { width: 100%; } }
+@keyframes fuera { to { opacity: 0; visibility: hidden; } }
+
+/* ---------- Paneles metálicos con chaflán ---------- */
+.panel {
+  position: relative;
+  background: linear-gradient(180deg, var(--panel-2), var(--panel));
+  border: 1px solid var(--metal);
+  padding: 18px 16px 16px;
+  clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  min-width: 0;
+}
+/* remaches */
+.panel::before,
+.panel::after {
+  content: "";
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #9aa2ad, var(--rivet) 60%, #20242b);
+  top: 6px;
+}
+.panel::before { left: 6px; }
+.panel::after { right: 6px; }
+
+.panel--cabina {
+  border-color: var(--amber-dim);
+}
+
+/* ---------- Cabecera ---------- */
+.franja {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--bone-dim);
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--metal);
+}
+.franja strong { color: var(--amber); font-weight: normal; }
+
+.titulo {
+  margin: 18px 0 6px;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(30px, 9.4vw, 52px);
+  line-height: 1.02;
+  letter-spacing: 0.02em;
+  color: var(--orange);
+  text-shadow: 0 0 18px rgba(255, 122, 26, 0.25);
+  overflow-wrap: anywhere;
+}
+.subtitulo {
+  margin: 0 0 14px;
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--bone-dim);
+}
+
+.lecturas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+}
+.lectura {
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--metal);
+  background: rgba(0, 0, 0, 0.35);
+  min-width: 0;
+}
+.lectura dt {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--bone-dim);
+}
+.lectura dd {
+  margin: 0;
+  font-family: var(--readout);
+  font-size: 30px;
+  line-height: 1.05;
+  color: var(--amber);
+  text-shadow: 0 0 8px rgba(255, 178, 58, 0.4);
+  overflow-wrap: anywhere;
+}
+.lectura--ancha { grid-column: 1 / -1; }
+.lectura--ancha dd { font-size: 24px; }
+
+.microtexto {
+  margin-top: 12px;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--bone-dim);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+.microtexto span::before { content: "▸ "; color: var(--orange); }
+
+/* ---------- Títulos de sección ---------- */
+.seccion { margin-top: 30px; }
+.cabecera-sector {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 12px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--orange);
+}
+.cabecera-sector .codigo {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--amber);
+  white-space: nowrap;
+}
+.cabecera-sector h2 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 22px;
+  letter-spacing: 0.03em;
+  color: var(--bone);
+  overflow-wrap: anywhere;
+}
+.vacio {
+  margin: 0;
+  padding: 12px;
+  border: 1px dashed var(--rivet);
+  color: var(--bone-dim);
+  font-size: 14px;
+}
+
+/* ---------- Lo esencial (teletipo) ---------- */
+.teletipo {
+  list-style: none;
+  margin: 0;
+  padding: 14px 14px 12px;
+  background: #050607;
+  border: 1px solid var(--amber-dim);
+  font-size: 15px;
+}
+.teletipo li {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: 8px;
+  padding: 7px 0;
+  border-bottom: 1px solid rgba(255, 178, 58, 0.1);
+}
+.teletipo li:last-child { border-bottom: 0; }
+.teletipo .hora { color: var(--orange); }
+.teletipo .texto { color: var(--bone); }
+
+/* ---------- Tarjeta de tema (expediente) ---------- */
+.lista-temas {
+  display: grid;
+  gap: 18px;
+}
+.expediente {
+  position: relative;
+  padding: 0;
+  min-width: 0;
+}
+.expediente-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 14px;
+  background: var(--metal);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--bone-dim);
+}
+.expediente-cuerpo {
+  padding: 14px 16px 16px;
+  background: linear-gradient(180deg, var(--panel-2), var(--panel));
+  border: 1px solid var(--metal);
+  border-top: 0;
+  clip-path: polygon(14px 0, 100% 0, 100% 100%, 0 100%, 0 14px);
+  min-width: 0;
+}
+.sello {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 2px solid var(--orange);
+  color: var(--orange);
+  font-family: var(--display);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  transform: rotate(-2deg);
+}
+.sello--act {
+  border-color: var(--amber);
+  color: var(--amber);
+}
+.expediente h3 {
+  margin: 12px 0 10px;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(20px, 6vw, 26px);
+  line-height: 1.15;
+  color: var(--bone);
+  overflow-wrap: anywhere;
+}
+.resumen p {
+  margin: 0 0 10px;
+  color: var(--bone);
+  font-size: 15px;
+}
+.resumen p:last-child { margin-bottom: 0; }
+
+.etiqueta-bloque {
+  margin: 18px 0 8px;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--amber);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.etiqueta-bloque::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--metal);
+}
+
+/* Chips de medios */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.chip {
+  display: inline-block;
+  padding: 5px 10px;
+  border: 1px solid var(--rivet);
+  background: #0a0c0f;
+  color: var(--bone);
+  text-decoration: none;
+  font-size: 13px;
+  clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.chip:hover,
+.chip:focus-visible { border-color: var(--orange); color: var(--orange-soft); outline: none; }
+.chip:focus-visible { box-shadow: 0 0 0 2px var(--orange); }
+
+/* Enfoque por medio + medidor de cabina */
+.enfoques {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.enfoque {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  padding: 10px 10px 10px 12px;
+  border-left: 2px solid var(--metal);
+  background: rgba(0, 0, 0, 0.25);
+}
+.enfoque-medio {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+.enfoque-frase { margin: 0; font-size: 14px; color: var(--bone); }
+.medidor-fila {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.medidor {
+  display: flex;
+  gap: 3px;
+  margin: 0;
+  padding: 3px;
+  border: 1px solid var(--rivet);
+  background: #050607;
+}
+.medidor span {
+  display: block;
+  width: 24px;
+  height: 10px;
+  background: #1e232a;
+}
+.medidor[data-nivel="neutral"] span:nth-child(1) { background: var(--bone-dim); }
+.medidor[data-nivel="leve"] span:nth-child(-n+2) { background: var(--amber); }
+.medidor[data-nivel="marcado"] span { background: var(--orange); }
+.nivel {
+  font-family: var(--readout);
+  font-size: 20px;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  color: var(--bone);
+}
+.nivel[data-nivel="leve"] { color: var(--amber); }
+.nivel[data-nivel="marcado"] { color: var(--orange-soft); }
+
+/* Contraste de datos */
+.dato {
+  margin: 0;
+  padding: 10px 12px;
+  border-left: 3px solid var(--orange);
+  background: rgba(255, 122, 26, 0.07);
+  font-size: 15px;
+}
+.dato-cifra {
+  display: block;
+  font-family: var(--readout);
+  font-size: 30px;
+  line-height: 1.05;
+  color: var(--orange-soft);
+}
+.dato-fuente {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--bone-dim);
+}
+.dato-fuente a { color: var(--amber); }
+.dato-fuente a:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+
+/* Enlaces genéricos */
+a { color: var(--amber); }
+a:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+
+/* ---------- Pie ---------- */
+.pie {
+  margin-top: 34px;
+  padding: 16px;
+}
+.pie h2 {
+  margin: 0 0 10px;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 18px;
+  color: var(--bone);
+}
+.pie ul {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pie ul li {
+  padding: 3px 8px;
+  border: 1px dashed var(--rivet);
+  color: var(--bone-dim);
+  font-size: 13px;
+}
+.pie-datos {
+  margin: 0 0 14px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--bone-dim);
+}
+.pie-datos strong { color: var(--amber); font-weight: normal; }
+.boton {
+  display: inline-block;
+  padding: 10px 16px;
+  border: 1px solid var(--orange);
+  color: var(--orange-soft);
+  text-decoration: none;
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+}
+.boton:hover,
+.boton:focus-visible { background: rgba(255, 122, 26, 0.12); outline: none; }
+
+/* ---------- Ajustes de ancho mayor ---------- */
+@media (min-width: 600px) {
+  .wrap { padding-top: 24px; }
+  .lecturas { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .lectura--ancha { grid-column: span 2; }
+  .expediente-cuerpo { padding: 18px 22px 22px; }
+  .enfoque { grid-template-columns: 150px minmax(0, 1fr); align-items: start; }
+  .enfoque .medidor-fila { flex-direction: column; align-items: flex-start; }
+}
+
+/* ---------- Movimiento reducido: sin animaciones ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .stars { animation: none; }
+  .boot { display: none; }
+  body::before, body::after { opacity: 0.2; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- Arranque: "señal entrante" (CSS puro, se oculta solo) -->
+<div class="boot" aria-hidden="true">
+  <div class="boot-bloque">
+    <p>&gt; ENLACE ENTRANTE… CANAL SEGURO</p>
+    <p>&gt; BUSCANDO PORTADORA 4.7 GHz</p>
+    <p>&gt; DESCIFRANDO CABECERA TR-0030</p>
+    <p>&gt; VERIFICANDO FUENTES (11/16)</p>
+    <p>&gt; SEÑAL ESTABLE. PARTE LISTO.</p>
+    <div class="boot-barra"><i></i></div>
+  </div>
+</div>
+
+<div class="stars" aria-hidden="true"></div>
+
+<main class="wrap">
+
+  <!-- ===================== CABECERA ===================== -->
+  <header class="panel panel--cabina">
+    <div class="franja">
+      <span>CANAL SEGURO · <strong>ENLACE 07</strong></span>
+      <span>CLASIF. <strong>B-3</strong></span>
+    </div>
+
+    <h1 class="titulo">TRANSMISIÓN<br>REBELDE</h1>
+    <p class="subtitulo">Parte diario de prensa · inteligencia de medios</p>
+
+    <dl class="lecturas">
+      <div class="lectura">
+        <dt>Fecha</dt>
+        <dd>09.12.26</dd>
+      </div>
+      <div class="lectura">
+        <dt>Nº transmisión</dt>
+        <dd>TR-0030</dd>
+      </div>
+      <div class="lectura">
+        <dt>Temas</dt>
+        <dd>13</dd>
+      </div>
+      <div class="lectura">
+        <dt>Medios consultados</dt>
+        <dd>11/16</dd>
+      </div>
+      <div class="lectura lectura--ancha">
+        <dt>Hora de lectura (local)</dt>
+        <dd id="reloj">--:--</dd>
+      </div>
+    </dl>
+
+    <div class="microtexto" aria-hidden="true">
+      <span>Coord. 40°25′N 03°42′O</span>
+      <span>Sectores 01–07</span>
+      <span>Emisión 07:00 h</span>
+    </div>
+  </header>
+
+  <!-- ===================== LO ESENCIAL ===================== -->
+  <section class="seccion" aria-labelledby="esencial">
+    <div class="cabecera-sector">
+      <span class="codigo">BLOQUE 00</span>
+      <h2 id="esencial">Lo esencial</h2>
+    </div>
+
+    <ol class="teletipo">
+      <!-- INICIO LO ESENCIAL ITEM -->
+      <li><span class="hora">20:08</span><span class="texto"><a href="https://elpais.com/espana/elecciones-generales/2026-12-08/vox-pide-a-la-junta-electoral-central-revisar-los-resultados-del-29-n-de-melilla-elector-por-elector.html" target="_blank" rel="noopener">Vox formaliza ante la JEC su petición de revisar voto por voto en Melilla.</a></span></li>
+      <!-- FIN LO ESENCIAL ITEM -->
+      <!-- INICIO LO ESENCIAL ITEM -->
+      <li><span class="hora">02:02</span><span class="texto"><a href="https://elpais.com/us/migracion/2026-12-09/un-tribunal-de-apelaciones-considera-ilegal-que-trump-haya-cancelado-el-tps-de-600000-venezolanos.html" target="_blank" rel="noopener">El Noveno Circuito considera ilegal la cancelación del TPS venezolano; el fallo sigue suspendido siete días.</a></span></li>
+      <!-- FIN LO ESENCIAL ITEM -->
+      <!-- INICIO LO ESENCIAL ITEM -->
+      <li><span class="hora">16:25</span><span class="texto"><a href="https://elpais.com/internacional/2026-12-08/el-pentagono-redacta-una-orden-para-retirar-tropas-de-europa-si-hay-un-cierre-del-gobierno-de-ee-uu-a-partir-del-sabado.html" target="_blank" rel="noopener">El Pentágono tiene un borrador sin firmar que condiciona la ayuda a Ucrania y movimientos de tropas a un cierre federal.</a></span></li>
+      <!-- FIN LO ESENCIAL ITEM -->
+      <!-- INICIO LO ESENCIAL ITEM -->
+      <li><span class="hora">07:02</span><span class="texto"><a href="https://www.landtag.sachsen-anhalt.de/artikel/ulrich-siegmund-afd-ist-ministerpraesident" target="_blank" rel="noopener">AfD logra por primera vez la presidencia de un estado alemán; el Landtag registra 44 votos.</a></span></li>
+      <!-- FIN LO ESENCIAL ITEM -->
+      <!-- INICIO LO ESENCIAL ITEM -->
+      <li><span class="hora">07:02</span><span class="texto"><a href="https://es.uefa.com/uefachampionsleague/news/02ac-2242b305616f-6de72bef166e-1000--resumen-del-martes-en-la-jornada-6-de-la-champions-league-/" target="_blank" rel="noopener">En Champions, Barcelona vence 2-1 al City y Villarreal supera 4-2 al Sabah.</a></span></li>
+      <!-- FIN LO ESENCIAL ITEM -->
+    </ol>
+  </section>
+
+  <!-- ===================== SECTOR: ESPAÑA ===================== -->
+  <!-- INICIO SECTOR -->
+  <section class="seccion" id="espana" aria-labelledby="t-espana">
+    <div class="cabecera-sector">
+      <span class="codigo">SECTOR 01</span>
+      <h2 id="t-espana">España</h2>
+    </div>
+    <div class="lista-temas">
+      <!-- INICIO TARJETA TEMA -->
+      <article class="expediente" aria-labelledby="tema-1-titulo">
+        <div class="expediente-cabecera">
+          <span>EXP. TR-0030-01 · Clasif. reservado</span>
+          <span class="sello sello--act">ACTUALIZACIÓN</span>
+        </div>
+        <div class="expediente-cuerpo">
+          <h3 id="tema-1-titulo">Vox recurre ante la JEC y pide revisar voto por voto en Melilla</h3>
+          <div class="resumen">
+            <p>Un día después del rechazo de la Junta Electoral de Zona, Vox presentó ante la Junta Electoral Central un recurso que pide revisar las listas de votantes «elector por elector» y cruzarlas con otros registros. La petición cuestiona el resultado de las elecciones del 29 de noviembre en Melilla. <span class="cita-fuente">Fuente: <a href="https://elpais.com/espana/elecciones-generales/2026-12-08/vox-pide-a-la-junta-electoral-central-revisar-los-resultados-del-29-n-de-melilla-elector-por-elector.html" target="_blank" rel="noopener">El País</a>.</span></p>
+            <p>La información indica que el escrito no aporta pruebas concretas de irregularidad. El PP había presentado una queja previa junto a Vox ante la junta local, pero la pieza no confirma que haya formalizado ya un recurso propio ante la JEC; la resolución central sigue pendiente. <span class="cita-fuente">Fuente: <a href="https://elpais.com/espana/elecciones-generales/2026-12-08/vox-pide-a-la-junta-electoral-central-revisar-los-resultados-del-29-n-de-melilla-elector-por-elector.html" target="_blank" rel="noopener">El País</a>.</span></p>
+          </div>
+          <p class="etiqueta-bloque">Lo cubren:</p>
+          <ul class="chips">
+            <!-- INICIO CHIP MEDIO -->
+            <li><a class="chip" href="https://elpais.com/espana/elecciones-generales/2026-12-08/vox-pide-a-la-junta-electoral-central-revisar-los-resultados-del-29-n-de-melilla-elector-por-elector.html" target="_blank" rel="noopener">El País</a></li>
+            <!-- FIN CHIP MEDIO -->
+          </ul>
+          <p class="etiqueta-bloque">Enfoque por medio</p>
+          <ul class="enfoques">
+            <!-- INICIO ENFOQUE MEDIO -->
+            <li class="enfoque">
+              <span class="enfoque-medio"><a href="https://elpais.com/espana/elecciones-generales/2026-12-08/vox-pide-a-la-junta-electoral-central-revisar-los-resultados-del-29-n-de-melilla-elector-por-elector.html" target="_blank" rel="noopener">El País</a></span>
+              <p class="enfoque-frase">El titular destaca la revisión individual; en el texto distingue las alegaciones de Vox de las pruebas disponibles y recuerda el rechazo de la junta local.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="neutral" role="img" aria-label="Sesgo: neutral"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="neutral">NEUTRAL</span>
+              </div>
+            </li>
+            <!-- FIN ENFOQUE MEDIO -->
+          </ul>
+          <p class="etiqueta-bloque">Contraste de datos</p>
+          <!-- INICIO CONTRASTE DATO -->
+          <blockquote class="dato">
+            <span class="dato-cifra">Sin nueva resolución</span>
+            La crónica informa de que el recurso pide una revisión y no presenta pruebas concretas. No se localizó una decisión posterior de la JEC antes del cierre.
+            <span class="dato-fuente">Fuente de contraste: <a href="https://elpais.com/espana/elecciones-generales/2026-12-07/la-junta-electoral-de-melilla-rechaza-las-quejas-del-pp-y-vox-por-supuestas-anomalias-en-las-elecciones-del-29-n.html?outputType=amp" target="_blank" rel="noopener">El País</a></span>
+          </blockquote>
+          <!-- FIN CONTRASTE DATO -->
+        </div>
+      </article>
+      <!-- FIN TARJETA TEMA -->
+      <!-- INICIO TARJETA TEMA -->
+      <article class="expediente" aria-labelledby="tema-2-titulo">
+        <div class="expediente-cabecera">
+          <span>EXP. TR-0030-02 · Clasif. reservado</span>
+          <span class="sello">NUEVO</span>
+        </div>
+        <div class="expediente-cuerpo">
+          <h3 id="tema-2-titulo">Prisión provisional para tres investigados tras una muerte en Valencia</h3>
+          <div class="resumen">
+            <p>El juzgado de guardia acordó prisión provisional comunicada y sin fianza para tres detenidos tras la muerte de un hombre que, según la investigación, intervino cuando una mujer denunció tocamientos sexuales. Los tres están investigados por presuntos delitos de homicidio o asesinato, dos tentativas de homicidio o lesiones y agresión sexual; no hay condena firme. <span class="cita-fuente">Fuente: <a href="https://elpais.com/espana/comunidad-valenciana/2026-12-08/prision-provisional-para-los-tres-detenidos-por-la-muerte-de-un-hombre-en-valencia.html" target="_blank" rel="noopener">El País</a>, <a href="https://edatv.news/sucesos/muere-apunalado-valencia-tras-intervenir-defensa-mujer-denuncio-agresion-sexual" target="_blank" rel="noopener">EDATV</a>.</span></p>
+          </div>
+          <p class="etiqueta-bloque">Lo cubren:</p>
+          <ul class="chips">
+            <!-- INICIO CHIP MEDIO -->
+            <li><a class="chip" href="https://elpais.com/espana/comunidad-valenciana/2026-12-08/prision-provisional-para-los-tres-detenidos-por-la-muerte-de-un-hombre-en-valencia.html" target="_blank" rel="noopener">El País</a></li>
+            <!-- FIN CHIP MEDIO -->
+            <!-- INICIO CHIP MEDIO -->
+            <li><a class="chip" href="https://edatv.news/sucesos/muere-apunalado-valencia-tras-intervenir-defensa-mujer-denuncio-agresion-sexual" target="_blank" rel="noopener">EDATV</a></li>
+            <!-- FIN CHIP MEDIO -->
+          </ul>
+          <p class="etiqueta-bloque">Enfoque por medio</p>
+          <ul class="enfoques">
+            <!-- INICIO ENFOQUE MEDIO -->
+            <li class="enfoque">
+              <span class="enfoque-medio"><a href="https://elpais.com/espana/comunidad-valenciana/2026-12-08/prision-provisional-para-los-tres-detenidos-por-la-muerte-de-un-hombre-en-valencia.html" target="_blank" rel="noopener">El País</a></span>
+              <p class="enfoque-frase">Se centra en la decisión judicial, atribuye los hechos investigados al TSJCV y mantiene la presunción de inocencia.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="neutral" role="img" aria-label="Sesgo: neutral"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="neutral">NEUTRAL</span>
+              </div>
+            </li>
+            <!-- FIN ENFOQUE MEDIO -->
+            <!-- INICIO ENFOQUE MEDIO -->
+            <li class="enfoque">
+              <span class="enfoque-medio"><a href="https://edatv.news/sucesos/muere-apunalado-valencia-tras-intervenir-defensa-mujer-denuncio-agresion-sexual" target="_blank" rel="noopener">EDATV</a></span>
+              <p class="enfoque-frase">El titular abre con la muerte y la intervención en defensa de una mujer; el texto añade detalles personales y conecta el caso con un debate general sobre seguridad nocturna.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="leve" role="img" aria-label="Sesgo: leve"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="leve">LEVE</span>
+              </div>
+            </li>
+            <!-- FIN ENFOQUE MEDIO -->
+          </ul>
+          <p class="etiqueta-bloque">Contraste de datos</p>
+          <!-- INICIO CONTRASTE DATO -->
+          <blockquote class="dato">
+            <span class="dato-cifra">3 investigados</span>
+            EFE y El País atribuyen al TSJCV la prisión provisional y las imputaciones provisionales; la causa continúa abierta.
+            <span class="dato-fuente">Fuente de contraste: <a href="https://infobae-infobae-prod.web.arc-cdn.net/espana/agencias/2026/12/08/prision-provisional-para-los-tres-detenidos-por-la-muerte-de-un-hombre-en-valencia/" target="_blank" rel="noopener">EFE vía Infobae</a></span>
+          </blockquote>
+          <!-- FIN CONTRASTE DATO -->
+        </div>
+      </article>
+      <!-- FIN TARJETA TEMA -->
+    </div>
+  </section>
+  <!-- FIN SECTOR -->
+
+  <!-- ===================== SECTOR: INTERNACIONAL ===================== -->
+  <!-- INICIO SECTOR -->
+  <section class="seccion" id="internacional" aria-labelledby="t-internacional">
+    <div class="cabecera-sector">
+      <span class="codigo">SECTOR 02</span>
+      <h2 id="t-internacional">Internacional</h2>
+    </div>
+    <div class="lista-temas">
+      <!-- INICIO TARJETA TEMA -->
+      <article class="expediente" aria-labelledby="tema-3-titulo">
+        <div class="expediente-cabecera">
+          <span>EXP. TR-0030-03 · Clasif. reservado</span>
+          <span class="sello">NUEVO</span>
+        </div>
+        <div class="expediente-cuerpo">
+          <h3 id="tema-3-titulo">AfD obtiene por primera vez la presidencia regional de un estado alemán</h3>
+          <div class="resumen">
+            <p>Ulrich Siegmund fue elegido ministro-presidente de Sajonia-Anhalt en la segunda votación del parlamento regional, convirtiéndose en el primer dirigente de AfD que encabeza un gobierno estatal alemán. El resultado oficial fue de 44 votos favorables entre 83 diputados; la elección se celebró en voto secreto. <span class="cita-fuente">Fuente: <a href="https://elpais.com/internacional/2026-12-08/la-extrema-derecha-alemana-pierde-la-primera-votacion-en-el-parlamento-para-elegir-al-presidente-de-sajonia-anhalt.html" target="_blank" rel="noopener">El País</a>, <a href="https://www.bbc.com/mundo/articles/cmedqp2we1v4o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC Mundo</a>.</span> <span class="cita-fuente">Fuente primaria: <a href="https://www.landtag.sachsen-anhalt.de/artikel/ulrich-siegmund-afd-ist-ministerpraesident" target="_blank" rel="noopener">Landtag de Sajonia-Anhalt</a>.</span></p>
+            <p>La votación secreta impide atribuir los votos adicionales a diputados concretos. Los titulares de ABC que hablan de «cinco tránsfugas» exceden lo que puede probar el resultado; la información oficial sí confirma la elección y el recuento. <span class="cita-fuente">Fuente: <a href="https://elpais.com/internacional/2026-12-08/la-extrema-derecha-alemana-pierde-la-primera-votacion-en-el-parlamento-para-elegir-al-presidente-de-sajonia-anhalt.html" target="_blank" rel="noopener">El País</a>, <a href="https://www.bbc.com/mundo/articles/cmedqp2we1v4o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC Mundo</a>.</span> <span class="cita-fuente">Fuente primaria: <a href="https://www.landtag.sachsen-anhalt.de/artikel/ulrich-siegmund-afd-ist-ministerpraesident" target="_blank" rel="noopener">Landtag de Sajonia-Anhalt</a>.</span> <span class="cita-fuente">Fuente: <a href="https://www.abc.es/internacional/terremoto-politico-alemania-llegar-derecha-radical-afd-poder-cinco-tranfugas-20261209005856-nt.html" target="_blank" rel="noopener">ABC</a>.</span></p>
+          </div>
+          <p class="etiqueta-bloque">Lo cubren:</p>
+          <ul class="chips">
+            <!-- INICIO CHIP MEDIO -->
+            <li><a class="chip" href="https://elpais.com/internacional/2026-12-08/la-extrema-derecha-alemana-pierde-la-primera-votacion-en-el-parlamento-para-elegir-al-presidente-de-sajonia-anhalt.html" target="_blank" rel="noopener">El País</a></li>
+            <!-- FIN CHIP MEDIO -->
+            <!-- INICIO CHIP MEDIO -->
+            <li><a class="chip" href="https://www.bbc.com/mundo/articles/cmedqp2we1v4o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC Mundo</a></li>
+            <!-- FIN CHIP MEDIO -->
+            <!-- INICIO CHIP MEDIO -->
+            <li><a class="chip" href="https://www.abc.es/internacional/terremoto-politico-alemania-llegar-derecha-radical-afd-poder-cinco-tranfugas-20261209005856-nt.html" target="_blank" rel="noopener">ABC</a></li>
+            <!-- FIN CHIP MEDIO -->
+            <!-- INICIO CHIP MEDIO -->
+            <li><a class="chip" href="https://edatv.news/politica/ulrich-siegmund-convierte-primer-ministro-presidente-regional-afd-alemania" target="_blank" rel="noopener">EDATV</a></li>
+            <!-- FIN CHIP MEDIO -->
+          </ul>
+          <p class="etiqueta-bloque">Enfoque por medio</p>
+          <ul class="enfoques">
+            <!-- INICIO ENFOQUE MEDIO -->
+            <li class="enfoque">
+              <span class="enfoque-medio"><a href="https://elpais.com/internacional/2026-12-08/la-extrema-derecha-alemana-pierde-la-primera-votacion-en-el-parlamento-para-elegir-al-presidente-de-sajonia-anhalt.html" target="_blank" rel="noopener">El País</a></span>
+              <p class="enfoque-frase">Presenta el resultado como hito nacional y enlaza la elección con el avance de AfD; incorpora el recuento y la incertidumbre de la votación secreta.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="leve" role="img" aria-label="Sesgo: leve"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="leve">LEVE</span>
+              </div>
+            </li>
+            <!-- FIN ENFOQUE MEDIO -->
+            <!-- INICIO ENFOQUE MEDIO -->
+            <li class="enfoque">
+              <span class="enfoque-medio"><a href="https://www.bbc.com/mundo/articles/cmedqp2we1v4o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC Mundo</a></span>
+              <p class="enfoque-frase">El RSS ofrece un enfoque de perfil —quién es Siegmund y qué propone—; el artículo completo no fue accesible para contrastar más que el titular y el extracto.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="leve" role="img" aria-label="Sesgo: leve"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="leve">LEVE</span>
+              </div>
+            </li>
+            <!-- FIN ENFOQUE MEDIO -->
+            <!-- INICIO ENFOQUE MEDIO -->
+            <li class="enfoque">
+              <span class="enfoque-medio"><a href="https://www.abc.es/internacional/terremoto-politico-alemania-llegar-derecha-radical-afd-poder-cinco-tranfugas-20261209005856-nt.html" target="_blank" rel="noopener">ABC</a></span>
+              <p class="enfoque-frase">El titular usa «terremoto político» y atribuye «cinco tránsfugas», aunque la votación fue secreta y no permite identificar quién votó a favor.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="marcado" role="img" aria-label="Sesgo: marcado"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="marcado">MARCADO</span>
+              </div>
+            </li>
+            <!-- FIN ENFOQUE MEDIO -->
+            <!-- INICIO ENFOQUE MEDIO -->
+            <li class="enfoque">
+              <span class="enfoque-medio"><a href="https://edatv.news/politica/ulrich-siegmund-convierte-primer-ministro-presidente-regional-afd-alemania" target="_blank" rel="noopener">EDATV</a></span>
+              <p class="enfoque-frase">El titular informa de la elección y su carácter inédito; la revisión disponible se limita al texto accesible del artículo.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="neutral" role="img" aria-label="Sesgo: neutral"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="neutral">NEUTRAL</span>
+              </div>
+            </li>
+            <!-- FIN ENFOQUE MEDIO -->
+          </ul>
+          <p class="etiqueta-bloque">Contraste de datos</p>
+          <!-- INICIO CONTRASTE DATO -->
+          <blockquote class="dato">
+            <span class="dato-cifra">44 de 83 votos</span>
+            El Landtag confirma que Siegmund logró la mayoría en la segunda votación. Al ser secreta, la votación no permite identificar a los autores de votos individuales.
+            <span class="dato-fuente">Fuente de contraste: <a href="https://www.landtag.sachsen-anhalt.de/artikel/ulrich-siegmund-afd-ist-ministerpraesident" target="_blank" rel="noopener">Landtag de Sajonia-Anhalt</a></span>
+          </blockquote>
+          <!-- FIN CONTRASTE DATO -->
+        </div>
+      </article>
+      <!-- FIN TARJETA TEMA -->
+      <!-- INICIO TARJETA TEMA -->
+      <article class="expediente" aria-labelledby="tema-4-titulo">
+        <div class="expediente-cabecera">
+          <span>EXP. TR-0030-04 · Clasif. reservado</span>
+          <span class="sello">NUEVO</span>
+        </div>
+        <div class="expediente-cuerpo">
+          <h3 id="tema-4-titulo">La NCA británica lanza una operación contra redes de agresión sexual facilitada por drogas</h3>
+          <div class="resumen">
+            <p>La Agencia Nacional contra el Crimen del Reino Unido (NCA) anunció la operación Pointer para coordinar investigaciones sobre agresiones sexuales facilitadas por drogas y redes que comparten imágenes del abuso. El País relaciona el patrón con el caso de Gisèle Pelicot; la agencia dice haber identificado cientos de redes en línea desde octubre de 2025. <span class="cita-fuente">Fuente: <a href="https://elpais.com/sociedad/2026-12-08/la-policia-britanica-destapa-cientos-de-redes-globales-que-siguen-el-patron-del-caso-pelicot-para-drogar-y-violar-a-mujeres.html" target="_blank" rel="noopener">El País</a>.</span> <span class="cita-fuente">Fuente primaria: <a href="https://www.nationalcrimeagency.gov.uk/news/new-national-operation-launched-to-tackle-organised-drug-facilitated-sexual-assault" target="_blank" rel="noopener">National Crime Agency</a>.</span></p>
+            <p>La NCA informó de 13 arrestos en una operación, otros 12 tras remitir información a fuerzas locales y más de 30 detenciones comunicadas por colaboradores internacionales. Son cifras de investigaciones, no de condenas; el propio organismo advierte que desconoce la escala total porque muchas víctimas no saben que fueron agredidas. <span class="cita-fuente">Fuente: <a href="https://elpais.com/sociedad/2026-12-08/la-policia-britanica-destapa-cientos-de-redes-globales-que-siguen-el-patron-del-caso-pelicot-para-drogar-y-violar-a-mujeres.html" target="_blank" rel="noopener">El País</a>.</span> <span class="cita-fuente">Fuente primaria: <a href="https://www.nationalcrimeagency.gov.uk/news/new-national-operation-launched-to-tackle-organised-drug-facilitated-sexual-assault" target="_blank" rel="noopener">National Crime Agency</a>.</span></p>
+          </div>
+          <p class="etiqueta-bloque">Lo cubren:</p>
+          <ul class="chips">
+            <!-- INICIO CHIP MEDIO -->
+            <li><a class="chip" href="https://elpais.com/sociedad/2026-12-08/la-policia-britanica-destapa-cientos-de-redes-globales-que-siguen-el-patron-del-caso-pelicot-para-drogar-y-violar-a-mujeres.html" target="_blank" rel="noopener">El País</a></li>
+            <!-- FIN CHIP MEDIO -->
+          </ul>
+          <p class="etiqueta-bloque">Enfoque por medio</p>
+          <ul class="enfoques">
+            <!-- INICIO ENFOQUE MEDIO -->
+            <li class="enfoque">
+              <span class="enfoque-medio"><a href="https://elpais.com/sociedad/2026-12-08/la-policia-britanica-destapa-cientos-de-redes-globales-que-siguen-el-patron-del-caso-pelicot-para-drogar-y-violar-a-mujeres.html" target="_blank" rel="noopener">El País</a></span>
+              <p class="enfoque-frase">Destaca el paralelismo con Pelicot y la escala de cientos de redes, atribuyendo los datos a la policía británica; el lenguaje enfatiza la gravedad del patrón.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="leve" role="img" aria-label="Sesgo: leve"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="leve">LEVE</span>
+              </div>
+            </li>
+            <!-- FIN ENFOQUE MEDIO -->
+          </ul>
+          <p class="etiqueta-bloque">Contraste de datos</p>
+          <!-- INICIO CONTRASTE DATO -->
+          <blockquote class="dato">
+            <span class="dato-cifra">13 + 12 + más de 30</span>
+            La NCA separa los arrestos de una operación nacional, los derivados de informes de inteligencia y los comunicados por policías extranjeras; no presenta la suma como condenas ni como dimensión total del delito.
+            <span class="dato-fuente">Fuente de contraste: <a href="https://www.nationalcrimeagency.gov.uk/news/new-national-operation-launched-to-tackle-organised-drug-facilitated-sexual-assault" target="_blank" rel="noopener">National Crime Agency</a></span>
+          </blockquote>
+          <!-- FIN CONTRASTE DATO -->
+        </div>
+      </article>
+      <!-- FIN TARJETA TEMA -->
+    </div>
+  </section>
+  <!-- FIN SECTOR -->
+
+  <!-- ===================== SECTOR: EE. UU. ===================== -->
+  <!-- INICIO SECTOR -->
+  <section class="seccion" id="eeuu" aria-labelledby="t-eeuu">
+    <div class="cabecera-sector">
+      <span class="codigo">SECTOR 03</span>
+      <h2 id="t-eeuu">EE. UU.</h2>
+    </div>
+    <div class="lista-temas">
+      <!-- INICIO TARJETA TEMA -->
+      <article class="expediente" aria-labelledby="tema-5-titulo">
+        <div class="expediente-cabecera">
+          <span>EXP. TR-0030-05 · Clasif. reservado</span>
+          <span class="sello">NUEVO</span>
+        </div>
+        <div class="expediente-cuerpo">
+          <h3 id="tema-5-titulo">Alexandria Ocasio-Cortez anuncia que buscará un escaño en el Senado en 2028</h3>
+          <div class="resumen">
+            <p>La congresista demócrata anunció su intención de competir en 2028 por el escaño de Nueva York que quedará libre cuando Chuck Schumer se retire. Con esa decisión descarta presentarse a la presidencia en ese ciclo, según su anuncio y la cobertura de la jornada. <span class="cita-fuente">Fuente: <a href="https://elpais.com/us/2026-12-08/alexandria-ocasio-corte-anuncia-su-candidatura-al-senado-y-descarta-presentarse-a-la-casa-blanca.html" target="_blank" rel="noopener">El País</a>, <a href="https://apnews.com/article/38c620e3152b1262881c81419fa258f6" target="_blank" rel="noopener">Associated Press</a>.</span></p>
+            <p>El País la describe como favorita para la contienda, mientras AP presenta la decisión como un cambio para el campo presidencial demócrata. Ambas son lecturas prospectivas: todavía no hay primaria ni resultado electoral. <span class="cita-fuente">Fuente: <a href="https://elpais.com/us/2026-12-08/alexandria-ocasio-corte-anuncia-su-candidatura-al-senado-y-descarta-presentarse-a-la-casa-blanca.html" target="_blank" rel="noopener">El País</a>, <a href="https://apnews.com/article/38c620e3152b1262881c81419fa258f6" target="_blank" rel="noopener">Associated Press</a>.</span></p>
+          </div>
+          <p class="etiqueta-bloque">Lo cubren:</p>
+          <ul class="chips">
+            <!-- INICIO CHIP MEDIO -->
+            <li><a class="chip" href="https://elpais.com/us/2026-12-08/alexandria-ocasio-corte-anuncia-su-candidatura-al-senado-y-descarta-presentarse-a-la-casa-blanca.html" target="_blank" rel="noopener">El País</a></li>
+            <!-- FIN CHIP MEDIO -->
+            <!-- INICIO CHIP MEDIO -->
+            <li><a class="chip" href="https://apnews.com/article/38c620e3152b1262881c81419fa258f6" target="_blank" rel="noopener">Associated Press</a></li>
+            <!-- FIN CHIP MEDIO -->
+          </ul>
+          <p class="etiqueta-bloque">Enfoque por medio</p>
+          <ul class="enfoques">
+            <!-- INICIO ENFOQUE MEDIO -->
+            <li class="enfoque">
+              <span class="enfoque-medio"><a href="https://elpais.com/us/2026-12-08/alexandria-ocasio-corte-anuncia-su-candidatura-al-senado-y-descarta-presentarse-a-la-casa-blanca.html" target="_blank" rel="noopener">El País</a></span>
+              <p class="enfoque-frase">Enmarca el anuncio como cierre de una incógnita y la proyecta como favorita; ese juicio es una previsión política, no un dato electoral.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="leve" role="img" aria-label="Sesgo: leve"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="leve">LEVE</span>
+              </div>
+            </li>
+            <!-- FIN ENFOQUE MEDIO -->
+            <!-- INICIO ENFOQUE MEDIO -->
+            <li class="enfoque">
+              <span class="enfoque-medio"><a href="https://apnews.com/article/38c620e3152b1262881c81419fa258f6" target="_blank" rel="noopener">Associated Press</a></span>
+              <p class="enfoque-frase">Subraya las consecuencias para la contienda presidencial demócrata y el perfil nacional de Ocasio-Cortez, con contexto de sus apoyos y trayectoria.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="leve" role="img" aria-label="Sesgo: leve"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="leve">LEVE</span>
+              </div>
+            </li>
+            <!-- FIN ENFOQUE MEDIO -->
+          </ul>
+          <p class="etiqueta-bloque">Contraste de datos</p>
+          <!-- INICIO CONTRASTE DATO -->
+          <blockquote class="dato">
+            <span class="dato-cifra">Intención para 2028</span>
+            La candidatura anunciada es un plan para la elección de 2028; no equivale a una nominación partidista ni a un resultado.
+            <span class="dato-fuente">Fuente de contraste: <a href="https://apnews.com/article/c8614fe35c78ba7f54b6bd28c1cd306c" target="_blank" rel="noopener">Associated Press</a></span>
+          </blockquote>
+          <!-- FIN CONTRASTE DATO -->
+        </div>
+      </article>
+      <!-- FIN TARJETA TEMA -->
+      <!-- INICIO TARJETA TEMA -->
+      <article class="expediente" aria-labelledby="tema-6-titulo">
+        <div class="expediente-cabecera">
+          <span>EXP. TR-0030-06 · Clasif. reservado</span>
+          <span class="sello">NUEVO</span>
+        </div>
+        <div class="expediente-cuerpo">
+          <h3 id="tema-6-titulo">Nancy Pelosi se despide de la Cámara tras casi cuatro décadas en el Congreso</h3>
+          <div class="resumen">
+            <p>La expresidenta de la Cámara pronunció un discurso de despedida en el pleno y pidió a sus colegas usar sus cargos para mejorar el Gobierno. Associated Press sitúa la intervención al cierre de una carrera de casi 40 años y recuerda que fue la primera mujer en presidir la Cámara. <span class="cita-fuente">Fuente: <a href="https://apnews.com/article/db4cb433e22ee317bf2f452b9385b8ee" target="_blank" rel="noopener">Associated Press</a>, <a href="https://www.youtube.com/watch?v=uIc1DMf48PM" target="_blank" rel="noopener">Fox News</a>.</span></p>
+          </div>
+          <p class="etiqueta-bloque">Lo cubren:</p>
+          <ul class="chips">
+            <!-- INICIO CHIP MEDIO -->
+            <li><a class="chip" href="https://apnews.com/article/db4cb433e22ee317bf2f452b9385b8ee" target="_blank" rel="noopener">Associated Press</a></li>
+            <!-- FIN CHIP MEDIO -->
+            <!-- INICIO CHIP MEDIO -->
+            <li><a class="chip" href="https://www.youtube.com/watch?v=uIc1DMf48PM" target="_blank" rel="noopener">Fox News</a></li>
+            <!-- FIN CHIP MEDIO -->
+          </ul>
+          <p class="etiqueta-bloque">Enfoque por medio</p>
+          <ul class="enfoques">
+            <!-- INICIO ENFOQUE MEDIO -->
+            <li class="enfoque">
+              <span class="enfoque-medio"><a href="https://apnews.com/article/db4cb433e22ee317bf2f452b9385b8ee" target="_blank" rel="noopener">Associated Press</a></span>
+              <p class="enfoque-frase">Prioriza el contenido institucional del discurso y su legado legislativo; presenta el retiro como cierre de una trayectoria extensa.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="neutral" role="img" aria-label="Sesgo: neutral"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="neutral">NEUTRAL</span>
+              </div>
+            </li>
+            <!-- FIN ENFOQUE MEDIO -->
+            <!-- INICIO ENFOQUE MEDIO -->
+            <li class="enfoque">
+              <span class="enfoque-medio"><a href="https://www.youtube.com/watch?v=uIc1DMf48PM" target="_blank" rel="noopener">Fox News</a></span>
+              <p class="enfoque-frase">La descripción del video concentra el foco en el hito biográfico de casi 40 años y en que fue la primera mujer con el mazo; no desarrolla el contenido del discurso.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="leve" role="img" aria-label="Sesgo: leve"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="leve">LEVE</span>
+              </div>
+            </li>
+            <!-- FIN ENFOQUE MEDIO -->
+          </ul>
+          <p class="etiqueta-bloque">Contraste de datos</p>
+          <!-- INICIO CONTRASTE DATO -->
+          <blockquote class="dato">
+            <span class="dato-cifra">Casi 40 años</span>
+            AP confirma que Pelosi pronunció el discurso el martes y describe su trayectoria como una carrera de casi cuatro décadas; la cifra es aproximada.
+            <span class="dato-fuente">Fuente de contraste: <a href="https://apnews.com/article/db4cb433e22ee317bf2f452b9385b8ee" target="_blank" rel="noopener">Associated Press</a></span>
+          </blockquote>
+          <!-- FIN CONTRASTE DATO -->
+        </div>
+      </article>
+      <!-- FIN TARJETA TEMA -->
+      <!-- INICIO TARJETA TEMA -->
+      <article class="expediente" aria-labelledby="tema-7-titulo">
+        <div class="expediente-cabecera">
+          <span>EXP. TR-0030-07 · Clasif. reservado</span>
+          <span class="sello sello--act">ACTUALIZACIÓN</span>
+        </div>
+        <div class="expediente-cuerpo">
+          <h3 id="tema-7-titulo">El Pentágono redacta una orden condicional ante el posible cierre del Gobierno</h3>
+          <div class="resumen">
+            <p>El País informa de un borrador aún sin firma que suspendería la ayuda a Ucrania y ordenaría retirar o reubicar tropas si el Congreso no aprueba los presupuestos antes del viernes a medianoche. El texto se habría preparado como respuesta a un eventual cierre federal, no como una orden ya ejecutada. <span class="cita-fuente">Fuente: <a href="https://elpais.com/internacional/2026-12-08/el-pentagono-redacta-una-orden-para-retirar-tropas-de-europa-si-hay-un-cierre-del-gobierno-de-ee-uu-a-partir-del-sabado.html" target="_blank" rel="noopener">El País</a>, <a href="https://apnews.com/article/516ec15186510b1d87525d4340ddf67c" target="_blank" rel="noopener">Associated Press</a>.</span></p>
+            <p>Associated Press describe vías distintas entre republicanos de la Cámara y el Senado para financiar al Gobierno, lo que complica un acuerdo antes del plazo. Es una actualización de la amenaza de Trump recogida ayer: el paso nuevo es la existencia del borrador, que sigue sin firma. <span class="cita-fuente">Fuente: <a href="https://elpais.com/internacional/2026-12-08/el-pentagono-redacta-una-orden-para-retirar-tropas-de-europa-si-hay-un-cierre-del-gobierno-de-ee-uu-a-partir-del-sabado.html" target="_blank" rel="noopener">El País</a>, <a href="https://apnews.com/article/516ec15186510b1d87525d4340ddf67c" target="_blank" rel="noopener">Associated Press</a>.</span></p>
+          </div>
+          <p class="etiqueta-bloque">Lo cubren:</p>
+          <ul class="chips">
+            <!-- INICIO CHIP MEDIO -->
+            <li><a class="chip" href="https://elpais.com/internacional/2026-12-08/el-pentagono-redacta-una-orden-para-retirar-tropas-de-europa-si-hay-un-cierre-del-gobierno-de-ee-uu-a-partir-del-sabado.html" target="_blank" rel="noopener">El País</a></li>
+            <!-- FIN CHIP MEDIO -->
+            <!-- INICIO CHIP MEDIO -->
+            <li><a class="chip" href="https://apnews.com/article/516ec15186510b1d87525d4340ddf67c" target="_blank" rel="noopener">Associated Press</a></li>
+            <!-- FIN CHIP MEDIO -->
+          </ul>
+          <p class="etiqueta-bloque">Enfoque por medio</p>
+          <ul class="enfoques">
+            <!-- INICIO ENFOQUE MEDIO -->
+            <li class="enfoque">
+              <span class="enfoque-medio"><a href="https://elpais.com/internacional/2026-12-08/el-pentagono-redacta-una-orden-para-retirar-tropas-de-europa-si-hay-un-cierre-del-gobierno-de-ee-uu-a-partir-del-sabado.html" target="_blank" rel="noopener">El País</a></span>
+              <p class="enfoque-frase">Abre con la retirada de tropas y la suspensión de ayuda como consecuencias del cierre; precisa que el borrador no está firmado y que el dato procede de una filtración al Wall Street Journal.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="leve" role="img" aria-label="Sesgo: leve"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="leve">LEVE</span>
+              </div>
+            </li>
+            <!-- FIN ENFOQUE MEDIO -->
+            <!-- INICIO ENFOQUE MEDIO -->
+            <li class="enfoque">
+              <span class="enfoque-medio"><a href="https://apnews.com/article/516ec15186510b1d87525d4340ddf67c" target="_blank" rel="noopener">Associated Press</a></span>
+              <p class="enfoque-frase">Se centra en las rutas legislativas diferentes y los obstáculos de la negociación, sin dar por inevitable el cierre.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="neutral" role="img" aria-label="Sesgo: neutral"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="neutral">NEUTRAL</span>
+              </div>
+            </li>
+            <!-- FIN ENFOQUE MEDIO -->
+          </ul>
+          <p class="etiqueta-bloque">Contraste de datos</p>
+          <!-- INICIO CONTRASTE DATO -->
+          <blockquote class="dato">
+            <span class="dato-cifra">Borrador sin firma</span>
+            El País dice que la orden no está firmada; AP informa que las negociaciones presupuestarias siguen abiertas. La ayuda y el movimiento de tropas dependen de que ocurra el cierre.
+            <span class="dato-fuente">Fuente de contraste: <a href="https://elpais.com/internacional/2026-12-08/el-pentagono-redacta-una-orden-para-retirar-tropas-de-europa-si-hay-un-cierre-del-gobierno-de-ee-uu-a-partir-del-sabado.html" target="_blank" rel="noopener">El País</a></span>
+          </blockquote>
+          <!-- FIN CONTRASTE DATO -->
+        </div>
+      </article>
+      <!-- FIN TARJETA TEMA -->
+    </div>
+  </section>
+  <!-- FIN SECTOR -->
+
+  <!-- ===================== SECTOR: VENEZUELA Y LATINOAMÉRICA ===================== -->
+  <!-- INICIO SECTOR -->
+  <section class="seccion" id="latam" aria-labelledby="t-latam">
+    <div class="cabecera-sector">
+      <span class="codigo">SECTOR 04</span>
+      <h2 id="t-latam">Venezuela y Latinoamérica</h2>
+    </div>
+    <div class="lista-temas">
+      <!-- INICIO TARJETA TEMA -->
+      <article class="expediente" aria-labelledby="tema-8-titulo">
+        <div class="expediente-cabecera">
+          <span>EXP. TR-0030-08 · Clasif. reservado</span>
+          <span class="sello">NUEVO</span>
+        </div>
+        <div class="expediente-cuerpo">
+          <h3 id="tema-8-titulo">Denuncian la detención de cinco sindicalistas en una empresa estatal venezolana</h3>
+          <div class="resumen">
+            <p>Organizaciones de derechos humanos denunciaron la detención de cinco dirigentes del sector del hierro en Ferrominera Orinoco, después de una huelga por el pago de utilidades. Provea dijo que, más de 24 horas después, las autoridades aún no informaban de su paradero, estado de salud ni motivos de la detención. <span class="cita-fuente">Fuente: <a href="https://elpais.com/america/2026-12-08/organizaciones-de-derechos-humanos-denuncian-detenciones-arbitrarias-de-sindicalistas-y-ex-presos-politicos-en-venezuela.html" target="_blank" rel="noopener">El País</a>.</span></p>
+            <p>La acusación procede de organizaciones y no había sido confirmada públicamente por las autoridades citadas al cierre de la nota; por eso el parte mantiene la atribución y no califica como probado el carácter arbitrario de la detención. <span class="cita-fuente">Fuente: <a href="https://elpais.com/america/2026-12-08/organizaciones-de-derechos-humanos-denuncian-detenciones-arbitrarias-de-sindicalistas-y-ex-presos-politicos-en-venezuela.html" target="_blank" rel="noopener">El País</a>.</span></p>
+          </div>
+          <p class="etiqueta-bloque">Lo cubren:</p>
+          <ul class="chips">
+            <!-- INICIO CHIP MEDIO -->
+            <li><a class="chip" href="https://elpais.com/america/2026-12-08/organizaciones-de-derechos-humanos-denuncian-detenciones-arbitrarias-de-sindicalistas-y-ex-presos-politicos-en-venezuela.html" target="_blank" rel="noopener">El País</a></li>
+            <!-- FIN CHIP MEDIO -->
+          </ul>
+          <p class="etiqueta-bloque">Enfoque por medio</p>
+          <ul class="enfoques">
+            <!-- INICIO ENFOQUE MEDIO -->
+            <li class="enfoque">
+              <span class="enfoque-medio"><a href="https://elpais.com/america/2026-12-08/organizaciones-de-derechos-humanos-denuncian-detenciones-arbitrarias-de-sindicalistas-y-ex-presos-politicos-en-venezuela.html" target="_blank" rel="noopener">El País</a></span>
+              <p class="enfoque-frase">Presenta la denuncia de Provea y otros organismos como eje, atribuye las acusaciones y señala que faltaba una explicación oficial.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="neutral" role="img" aria-label="Sesgo: neutral"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="neutral">NEUTRAL</span>
+              </div>
+            </li>
+            <!-- FIN ENFOQUE MEDIO -->
+          </ul>
+          <p class="etiqueta-bloque">Contraste de datos</p>
+          <!-- INICIO CONTRASTE DATO -->
+          <blockquote class="dato">
+            <span class="dato-cifra">5 denunciados</span>
+            La cifra procede de la denuncia de Provea citada por El País. La nota no recoge confirmación oficial del Ministerio Público ni de la Defensoría del Pueblo.
+            <span class="dato-fuente">Fuente de contraste: <a href="https://elpais.com/america/2026-12-08/organizaciones-de-derechos-humanos-denuncian-detenciones-arbitrarias-de-sindicalistas-y-ex-presos-politicos-en-venezuela.html" target="_blank" rel="noopener">El País</a></span>
+          </blockquote>
+          <!-- FIN CONTRASTE DATO -->
+        </div>
+      </article>
+      <!-- FIN TARJETA TEMA -->
+      <!-- INICIO TARJETA TEMA -->
+      <article class="expediente" aria-labelledby="tema-9-titulo">
+        <div class="expediente-cabecera">
+          <span>EXP. TR-0030-09 · Clasif. reservado</span>
+          <span class="sello">NUEVO</span>
+        </div>
+        <div class="expediente-cuerpo">
+          <h3 id="tema-9-titulo">Un tribunal de apelaciones considera ilegal la cancelación del TPS para venezolanos</h3>
+          <div class="resumen">
+            <p>El Noveno Circuito concluyó que la exsecretaria de Seguridad Nacional no tenía facultad para anular la extensión anterior del Estatus de Protección Temporal (TPS) de Venezuela. El País estima que el fallo podría afectar a unos 600.000 venezolanos residentes en Estados Unidos. <span class="cita-fuente">Fuente: <a href="https://elpais.com/us/migracion/2026-12-09/un-tribunal-de-apelaciones-considera-ilegal-que-trump-haya-cancelado-el-tps-de-600000-venezolanos.html" target="_blank" rel="noopener">El País</a>.</span> <span class="cita-fuente">Fuente primaria: <a href="https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/08/26-187.pdf" target="_blank" rel="noopener">Tribunal de Apelaciones del Noveno Circuito</a>.</span></p>
+            <p>La suspensión administrativa se mantiene durante siete días desde la publicación; si el Supremo no interviene, podría entrar en vigor el 15 de diciembre la orden del tribunal de distrito. No significa que los documentos o beneficios se hayan restaurado de inmediato. <span class="cita-fuente">Fuente: <a href="https://elpais.com/us/migracion/2026-12-09/un-tribunal-de-apelaciones-considera-ilegal-que-trump-haya-cancelado-el-tps-de-600000-venezolanos.html" target="_blank" rel="noopener">El País</a>.</span> <span class="cita-fuente">Fuente primaria: <a href="https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/08/26-187.pdf" target="_blank" rel="noopener">Tribunal de Apelaciones del Noveno Circuito</a>.</span></p>
+          </div>
+          <p class="etiqueta-bloque">Lo cubren:</p>
+          <ul class="chips">
+            <!-- INICIO CHIP MEDIO -->
+            <li><a class="chip" href="https://elpais.com/us/migracion/2026-12-09/un-tribunal-de-apelaciones-considera-ilegal-que-trump-haya-cancelado-el-tps-de-600000-venezolanos.html" target="_blank" rel="noopener">El País</a></li>
+            <!-- FIN CHIP MEDIO -->
+          </ul>
+          <p class="etiqueta-bloque">Enfoque por medio</p>
+          <ul class="enfoques">
+            <!-- INICIO ENFOQUE MEDIO -->
+            <li class="enfoque">
+              <span class="enfoque-medio"><a href="https://elpais.com/us/migracion/2026-12-09/un-tribunal-de-apelaciones-considera-ilegal-que-trump-haya-cancelado-el-tps-de-600000-venezolanos.html" target="_blank" rel="noopener">El País</a></span>
+              <p class="enfoque-frase">Destaca la posibilidad de restablecer la protección para cientos de miles de personas y explica la suspensión de siete días; evita presentarla como una restauración inmediata.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="neutral" role="img" aria-label="Sesgo: neutral"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="neutral">NEUTRAL</span>
+              </div>
+            </li>
+            <!-- FIN ENFOQUE MEDIO -->
+          </ul>
+          <p class="etiqueta-bloque">Contraste de datos</p>
+          <!-- INICIO CONTRASTE DATO -->
+          <blockquote class="dato">
+            <span class="dato-cifra">7 días</span>
+            La resolución oficial del Noveno Circuito indica que la suspensión administrativa dura siete días tras la publicación. El cálculo de alrededor de 600.000 personas procede de la cobertura de El País.
+            <span class="dato-fuente">Fuente de contraste: <a href="https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/08/26-187.pdf" target="_blank" rel="noopener">Tribunal de Apelaciones del Noveno Circuito</a></span>
+          </blockquote>
+          <!-- FIN CONTRASTE DATO -->
+        </div>
+      </article>
+      <!-- FIN TARJETA TEMA -->
+      <!-- INICIO TARJETA TEMA -->
+      <article class="expediente" aria-labelledby="tema-10-titulo">
+        <div class="expediente-cabecera">
+          <span>EXP. TR-0030-10 · Clasif. reservado</span>
+          <span class="sello">NUEVO</span>
+        </div>
+        <div class="expediente-cuerpo">
+          <h3 id="tema-10-titulo">Un juzgado colombiano ordena retirar la petición de suspender la cuenta de Petro en X</h3>
+          <div class="resumen">
+            <p>Un juzgado de Bogotá ordenó al Ministerio de las TIC retirar una solicitud enviada a X para suspender la cuenta del expresidente Gustavo Petro. La jueza consideró que pedir el cierre total podía constituir censura previa; aclaró que no le correspondía decidir si el video de Petro incitaba a la violencia. <span class="cita-fuente">Fuente: <a href="https://elpais.com/america-colombia/2026-12-09/la-justicia-ordena-al-gobierno-de-de-la-espriella-retirar-la-solicitud-de-cierre-de-la-cuenta-de-petro-en-x.html" target="_blank" rel="noopener">El País</a>.</span></p>
+            <p>La cuenta no llegó a ser suspendida. El fallo, según la crónica, da al ministerio 24 horas para retirar la petición y sus comunicados públicos; la entidad sostenía que solo pidió una revisión de contenido para proteger la seguridad. <span class="cita-fuente">Fuente: <a href="https://elpais.com/america-colombia/2026-12-09/la-justicia-ordena-al-gobierno-de-de-la-espriella-retirar-la-solicitud-de-cierre-de-la-cuenta-de-petro-en-x.html" target="_blank" rel="noopener">El País</a>.</span></p>
+          </div>
+          <p class="etiqueta-bloque">Lo cubren:</p>
+          <ul class="chips">
+            <!-- INICIO CHIP MEDIO -->
+            <li><a class="chip" href="https://elpais.com/america-colombia/2026-12-09/la-justicia-ordena-al-gobierno-de-de-la-espriella-retirar-la-solicitud-de-cierre-de-la-cuenta-de-petro-en-x.html" target="_blank" rel="noopener">El País</a></li>
+            <!-- FIN CHIP MEDIO -->
+          </ul>
+          <p class="etiqueta-bloque">Enfoque por medio</p>
+          <ul class="enfoques">
+            <!-- INICIO ENFOQUE MEDIO -->
+            <li class="enfoque">
+              <span class="enfoque-medio"><a href="https://elpais.com/america-colombia/2026-12-09/la-justicia-ordena-al-gobierno-de-de-la-espriella-retirar-la-solicitud-de-cierre-de-la-cuenta-de-petro-en-x.html" target="_blank" rel="noopener">El País</a></span>
+              <p class="enfoque-frase">Enmarca el litigio como un conflicto entre libertad de expresión y actuación gubernamental; incluye la defensa del ministerio y que X nunca suspendió la cuenta.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="leve" role="img" aria-label="Sesgo: leve"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="leve">LEVE</span>
+              </div>
+            </li>
+            <!-- FIN ENFOQUE MEDIO -->
+          </ul>
+          <p class="etiqueta-bloque">Contraste de datos</p>
+          <!-- INICIO CONTRASTE DATO -->
+          <blockquote class="dato">
+            <span class="dato-cifra">24 horas</span>
+            La pieza informa de un plazo judicial para retirar la solicitud y los comunicados; no se localizó el texto íntegro del fallo para contrastar independientemente ese plazo.
+            <span class="dato-fuente">Fuente de contraste: <a href="https://elpais.com/america-colombia/2026-12-09/la-justicia-ordena-al-gobierno-de-de-la-espriella-retirar-la-solicitud-de-cierre-de-la-cuenta-de-petro-en-x.html" target="_blank" rel="noopener">El País</a></span>
+          </blockquote>
+          <!-- FIN CONTRASTE DATO -->
+        </div>
+      </article>
+      <!-- FIN TARJETA TEMA -->
+    </div>
+  </section>
+  <!-- FIN SECTOR -->
+
+  <!-- ===================== SECTOR: DEPORTES ===================== -->
+  <!-- INICIO SECTOR -->
+  <section class="seccion" id="deportes" aria-labelledby="t-deportes">
+    <div class="cabecera-sector">
+      <span class="codigo">SECTOR 05</span>
+      <h2 id="t-deportes">Deportes</h2>
+    </div>
+    <div class="lista-temas">
+      <!-- INICIO TARJETA TEMA -->
+      <article class="expediente" aria-labelledby="tema-11-titulo">
+        <div class="expediente-cabecera">
+          <span>EXP. TR-0030-11 · Clasif. reservado</span>
+          <span class="sello">NUEVO</span>
+        </div>
+        <div class="expediente-cuerpo">
+          <h3 id="tema-11-titulo">El Barcelona vence 2-1 al Manchester City en la Champions</h3>
+          <div class="resumen">
+            <p>El Barcelona derrotó 2-1 al Manchester City en la sexta jornada: Fermín López abrió el marcador, Erling Haaland empató y Raphinha firmó el gol decisivo. La UEFA confirma el resultado. <span class="cita-fuente">Fuente: <a href="https://elpais.com/deportes/futbol/2026-12-08/barcelona-manchester-city-en-directo-la-champions-league-en-vivo.html" target="_blank" rel="noopener">El País</a>, <a href="https://www.abc.es/deportes/futbol/barca-gana-sufre-ultimo-segundo-20261208230149-nt.html" target="_blank" rel="noopener">ABC</a>.</span> <span class="cita-fuente">Fuente primaria: <a href="https://es.uefa.com/uefachampionsleague/news/02ac-2242b305616f-6de72bef166e-1000--resumen-del-martes-en-la-jornada-6-de-la-champions-league-" target="_blank" rel="noopener">UEFA</a>.</span> <span class="cita-fuente">Fuente primaria: <a href="https://es.uefa.com/uefachampionsleague/news/02ac-2242b305616f-6de72bef166e-1000--resumen-del-martes-en-la-jornada-6-de-la-champions-league-" target="_blank" rel="noopener">UEFA</a>.</span></p>
+            <p>AS lo presenta como una victoria que coloca al Barça entre los candidatos, ABC subraya que sufrió hasta el final y Líder lo describe como un «partidazo». En ABC y Líder, la revisión se limitó al titular y al contenido disponible. <span class="cita-fuente">Fuente: <a href="https://elpais.com/deportes/futbol/2026-12-08/barcelona-manchester-city-en-directo-la-champions-league-en-vivo.html" target="_blank" rel="noopener">El País</a>, <a href="https://www.abc.es/deportes/futbol/barca-gana-sufre-ultimo-segundo-20261208230149-nt.html" target="_blank" rel="noopener">ABC</a>.</span> <span class="cita-fuente">Fuente primaria: <a href="https://as.com/futbol/champions/oficial-el-barca-es-candidato-f202612-n/" target="_blank" rel="noopener">AS</a> <a href="https://www.liderendeportes.com/futbol/futbol-europeo/el-barcelona-se-quedo-con-el-partidazo-ante-el-city/" target="_blank" rel="noopener">Líder en Deportes</a>.</span></p>
+          </div>
+          <p class="etiqueta-bloque">Lo cubren:</p>
+          <ul class="chips">
+            <!-- INICIO CHIP MEDIO -->
+            <li><a class="chip" href="https://elpais.com/deportes/futbol/2026-12-08/barcelona-manchester-city-en-directo-la-champions-league-en-vivo.html" target="_blank" rel="noopener">El País</a></li>
+            <!-- FIN CHIP MEDIO -->
+            <!-- INICIO CHIP MEDIO -->
+            <li><a class="chip" href="https://www.abc.es/deportes/futbol/barca-gana-sufre-ultimo-segundo-20261208230149-nt.html" target="_blank" rel="noopener">ABC</a></li>
+            <!-- FIN CHIP MEDIO -->
+            <!-- INICIO CHIP MEDIO -->
+            <li><a class="chip" href="https://as.com/futbol/champions/oficial-el-barca-es-candidato-f202612-n/" target="_blank" rel="noopener">AS</a></li>
+            <!-- FIN CHIP MEDIO -->
+            <!-- INICIO CHIP MEDIO -->
+            <li><a class="chip" href="https://www.liderendeportes.com/futbol/futbol-europeo/el-barcelona-se-quedo-con-el-partidazo-ante-el-city/" target="_blank" rel="noopener">Líder en Deportes</a></li>
+            <!-- FIN CHIP MEDIO -->
+          </ul>
+          <p class="etiqueta-bloque">Enfoque por medio</p>
+          <ul class="enfoques">
+            <!-- INICIO ENFOQUE MEDIO -->
+            <li class="enfoque">
+              <span class="enfoque-medio"><a href="https://elpais.com/deportes/futbol/2026-12-08/barcelona-manchester-city-en-directo-la-champions-league-en-vivo.html" target="_blank" rel="noopener">El País</a></span>
+              <p class="enfoque-frase">Relata el desarrollo y los goles, con foco en la respuesta del Barça y el nivel del rival; combina crónica y valoración deportiva.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="leve" role="img" aria-label="Sesgo: leve"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="leve">LEVE</span>
+              </div>
+            </li>
+            <!-- FIN ENFOQUE MEDIO -->
+            <!-- INICIO ENFOQUE MEDIO -->
+            <li class="enfoque">
+              <span class="enfoque-medio"><a href="https://www.abc.es/deportes/futbol/barca-gana-sufre-ultimo-segundo-20261208230149-nt.html" target="_blank" rel="noopener">ABC</a></span>
+              <p class="enfoque-frase">El titular destaca el sufrimiento hasta el último segundo; el artículo completo no estuvo accesible en esta consulta.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="leve" role="img" aria-label="Sesgo: leve"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="leve">LEVE</span>
+              </div>
+            </li>
+            <!-- FIN ENFOQUE MEDIO -->
+            <!-- INICIO ENFOQUE MEDIO -->
+            <li class="enfoque">
+              <span class="enfoque-medio"><a href="https://as.com/futbol/champions/oficial-el-barca-es-candidato-f202612-n/" target="_blank" rel="noopener">AS</a></span>
+              <p class="enfoque-frase">El titular proclama al Barça como candidato y llama al City «ogro europeo»; la crónica también describe un triunfo trabajado.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="leve" role="img" aria-label="Sesgo: leve"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="leve">LEVE</span>
+              </div>
+            </li>
+            <!-- FIN ENFOQUE MEDIO -->
+            <!-- INICIO ENFOQUE MEDIO -->
+            <li class="enfoque">
+              <span class="enfoque-medio"><a href="https://www.liderendeportes.com/futbol/futbol-europeo/el-barcelona-se-quedo-con-el-partidazo-ante-el-city/" target="_blank" rel="noopener">Líder en Deportes</a></span>
+              <p class="enfoque-frase">El titular llama al encuentro «partidazo» y centra la lectura en la victoria azulgrana; el tono es entusiasta.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="leve" role="img" aria-label="Sesgo: leve"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="leve">LEVE</span>
+              </div>
+            </li>
+            <!-- FIN ENFOQUE MEDIO -->
+          </ul>
+          <p class="etiqueta-bloque">Contraste de datos</p>
+          <!-- INICIO CONTRASTE DATO -->
+          <blockquote class="dato">
+            <span class="dato-cifra">2-1</span>
+            La UEFA confirma los goles de Fermín, Haaland y Raphinha y el resultado final del partido.
+            <span class="dato-fuente">Fuente de contraste: <a href="https://es.uefa.com/uefachampionsleague/news/02ac-2242b305616f-6de72bef166e-1000--resumen-del-martes-en-la-jornada-6-de-la-champions-league-/" target="_blank" rel="noopener">UEFA</a></span>
+          </blockquote>
+          <!-- FIN CONTRASTE DATO -->
+        </div>
+      </article>
+      <!-- FIN TARJETA TEMA -->
+      <!-- INICIO TARJETA TEMA -->
+      <article class="expediente" aria-labelledby="tema-12-titulo">
+        <div class="expediente-cabecera">
+          <span>EXP. TR-0030-12 · Clasif. reservado</span>
+          <span class="sello">NUEVO</span>
+        </div>
+        <div class="expediente-cuerpo">
+          <h3 id="tema-12-titulo">El Villarreal supera 4-2 al Sabah tras dejar escapar una ventaja de dos goles</h3>
+          <div class="resumen">
+            <p>El Villarreal ganó al Sabah en un partido de seis goles: Ayoze Pérez adelantó a los locales con un doblete, el equipo azerbaiyano empató y Pape Gueye y Georges Mikautadze cerraron el 4-2. La UEFA confirma el resultado. <span class="cita-fuente">Fuente: <a href="https://elpais.com/deportes/futbol/2026-12-08/un-triunfo-necesario-y-un-susto-imprevisto-del-villarreal-ante-el-sabah.html" target="_blank" rel="noopener">El País</a>, <a href="https://as.com/futbol/champions/la-champions-sonrie-esta-vez-f202612-n/" target="_blank" rel="noopener">AS</a>.</span> <span class="cita-fuente">Fuente: <a href="https://es.uefa.com/uefachampionsleague/news/02ac-2242b305616f-6de72bef166e-1000--resumen-del-martes-en-la-jornada-6-de-la-champions-league-" target="_blank" rel="noopener">UEFA</a>.</span></p>
+            <p>El País tituló el triunfo como «necesario» pero con un susto imprevisto; AS lo presentó como alivio después de la remontada visitante. Ambas crónicas destacan que el Sabah empató 2-2 antes de los goles finales. <span class="cita-fuente">Fuente: <a href="https://elpais.com/deportes/futbol/2026-12-08/un-triunfo-necesario-y-un-susto-imprevisto-del-villarreal-ante-el-sabah.html" target="_blank" rel="noopener">El País</a>, <a href="https://as.com/futbol/champions/la-champions-sonrie-esta-vez-f202612-n/" target="_blank" rel="noopener">AS</a>.</span></p>
+          </div>
+          <p class="etiqueta-bloque">Lo cubren:</p>
+          <ul class="chips">
+            <!-- INICIO CHIP MEDIO -->
+            <li><a class="chip" href="https://elpais.com/deportes/futbol/2026-12-08/un-triunfo-necesario-y-un-susto-imprevisto-del-villarreal-ante-el-sabah.html" target="_blank" rel="noopener">El País</a></li>
+            <!-- FIN CHIP MEDIO -->
+            <!-- INICIO CHIP MEDIO -->
+            <li><a class="chip" href="https://as.com/futbol/champions/la-champions-sonrie-esta-vez-f202612-n/" target="_blank" rel="noopener">AS</a></li>
+            <!-- FIN CHIP MEDIO -->
+          </ul>
+          <p class="etiqueta-bloque">Enfoque por medio</p>
+          <ul class="enfoques">
+            <!-- INICIO ENFOQUE MEDIO -->
+            <li class="enfoque">
+              <span class="enfoque-medio"><a href="https://elpais.com/deportes/futbol/2026-12-08/un-triunfo-necesario-y-un-susto-imprevisto-del-villarreal-ante-el-sabah.html" target="_blank" rel="noopener">El País</a></span>
+              <p class="enfoque-frase">Contrasta la urgencia de sumar con el susto de perder una ventaja; presta atención a la reacción del Sabah y al desenlace angustioso.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="leve" role="img" aria-label="Sesgo: leve"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="leve">LEVE</span>
+              </div>
+            </li>
+            <!-- FIN ENFOQUE MEDIO -->
+            <!-- INICIO ENFOQUE MEDIO -->
+            <li class="enfoque">
+              <span class="enfoque-medio"><a href="https://as.com/futbol/champions/la-champions-sonrie-esta-vez-f202612-n/" target="_blank" rel="noopener">AS</a></span>
+              <p class="enfoque-frase">El titular presenta la victoria como alivio y su cobertura destaca el sufrimiento tras el 2-2.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="leve" role="img" aria-label="Sesgo: leve"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="leve">LEVE</span>
+              </div>
+            </li>
+            <!-- FIN ENFOQUE MEDIO -->
+          </ul>
+          <p class="etiqueta-bloque">Contraste de datos</p>
+          <!-- INICIO CONTRASTE DATO -->
+          <blockquote class="dato">
+            <span class="dato-cifra">4-2</span>
+            La UEFA registra seis tantos y el triunfo del Villarreal; El País y AS coinciden en el empate visitante antes del desenlace.
+            <span class="dato-fuente">Fuente de contraste: <a href="https://es.uefa.com/uefachampionsleague/news/02ac-2242b305616f-6de72bef166e-1000--resumen-del-martes-en-la-jornada-6-de-la-champions-league-/" target="_blank" rel="noopener">UEFA</a></span>
+          </blockquote>
+          <!-- FIN CONTRASTE DATO -->
+        </div>
+      </article>
+      <!-- FIN TARJETA TEMA -->
+    </div>
+  </section>
+  <!-- FIN SECTOR -->
+
+  <!-- ===================== SECTOR: ESPECTÁCULOS ===================== -->
+  <!-- INICIO SECTOR -->
+  <section class="seccion" id="espectaculos" aria-labelledby="t-espectaculos">
+    <div class="cabecera-sector">
+      <span class="codigo">SECTOR 06</span>
+      <h2 id="t-espectaculos">Espectáculos</h2>
+    </div>
+    <div class="lista-temas">
+      <!-- INICIO TARJETA TEMA -->
+      <article class="expediente" aria-labelledby="tema-13-titulo">
+        <div class="expediente-cabecera">
+          <span>EXP. TR-0030-13 · Clasif. reservado</span>
+          <span class="sello">NUEVO</span>
+        </div>
+        <div class="expediente-cuerpo">
+          <h3 id="tema-13-titulo">Muere Frank Miller, referente del cómic estadounidense, a los 69 años</h3>
+          <div class="resumen">
+            <p>El guionista y dibujante murió el 6 de diciembre en Nueva York, a los 69 años. El País, AP y AS atribuyen a su familia la causa de muerte —una enfermedad cardiovascular aterosclerótica— y destacan su influencia en Batman, Daredevil, Sin City y 300. <span class="cita-fuente">Fuente: <a href="https://elpais.com/cultura/2026-12-08/muere-a-los-69-anos-el-genio-del-comic-frank-miller-creador-de-batman-el-caballero-oscuro-regresa-sin-city-o-300.html" target="_blank" rel="noopener">El País</a>, <a href="https://as.com/meristation/comics/noticias/muere-frank-miller-leyenda-del-comic-batman-el-regreso-del-caballero-oscuro-sin-city-300-a-los-69-anos-f202612-n/" target="_blank" rel="noopener">AS</a>.</span> <span class="cita-fuente">Fuente primaria: <a href="https://apnews.com/article/95ec60928078cc269048ab5b41ad311e" target="_blank" rel="noopener">Associated Press</a>.</span></p>
+            <p>E! News publicó un breve video con el titular «Dark Knight Comic Book Legend»; centra el obituario en Batman y ofrece menos contexto sobre el conjunto de su obra. No se encontró una pieza de TMZ sobre este fallecimiento en la ventana consultada. <span class="cita-fuente">Fuente: <a href="https://elpais.com/cultura/2026-12-08/muere-a-los-69-anos-el-genio-del-comic-frank-miller-creador-de-batman-el-caballero-oscuro-regresa-sin-city-o-300.html" target="_blank" rel="noopener">El País</a>, <a href="https://as.com/meristation/comics/noticias/muere-frank-miller-leyenda-del-comic-batman-el-regreso-del-caballero-oscuro-sin-city-300-a-los-69-anos-f202612-n/" target="_blank" rel="noopener">AS</a>.</span> <span class="cita-fuente">Fuente primaria: <a href="https://www.eonline.com/videos/2523357763811/dark-knight-comic-book-legend-frank-miller-dead-at-69" target="_blank" rel="noopener">E! News</a>.</span></p>
+          </div>
+          <p class="etiqueta-bloque">Lo cubren:</p>
+          <ul class="chips">
+            <!-- INICIO CHIP MEDIO -->
+            <li><a class="chip" href="https://elpais.com/cultura/2026-12-08/muere-a-los-69-anos-el-genio-del-comic-frank-miller-creador-de-batman-el-caballero-oscuro-regresa-sin-city-o-300.html" target="_blank" rel="noopener">El País</a></li>
+            <!-- FIN CHIP MEDIO -->
+            <!-- INICIO CHIP MEDIO -->
+            <li><a class="chip" href="https://as.com/meristation/comics/noticias/muere-frank-miller-leyenda-del-comic-batman-el-regreso-del-caballero-oscuro-sin-city-300-a-los-69-anos-f202612-n/" target="_blank" rel="noopener">AS</a></li>
+            <!-- FIN CHIP MEDIO -->
+            <!-- INICIO CHIP MEDIO -->
+            <li><a class="chip" href="https://www.eonline.com/videos/2523357763811/dark-knight-comic-book-legend-frank-miller-dead-at-69" target="_blank" rel="noopener">E! News</a></li>
+            <!-- FIN CHIP MEDIO -->
+          </ul>
+          <p class="etiqueta-bloque">Enfoque por medio</p>
+          <ul class="enfoques">
+            <!-- INICIO ENFOQUE MEDIO -->
+            <li class="enfoque">
+              <span class="enfoque-medio"><a href="https://elpais.com/cultura/2026-12-08/muere-a-los-69-anos-el-genio-del-comic-frank-miller-creador-de-batman-el-caballero-oscuro-regresa-sin-city-o-300.html" target="_blank" rel="noopener">El País</a></span>
+              <p class="enfoque-frase">Llama a Miller «genio» y recorre su trayectoria y obras; combina necrológica con valoración de su influencia cultural.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="leve" role="img" aria-label="Sesgo: leve"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="leve">LEVE</span>
+              </div>
+            </li>
+            <!-- FIN ENFOQUE MEDIO -->
+            <!-- INICIO ENFOQUE MEDIO -->
+            <li class="enfoque">
+              <span class="enfoque-medio"><a href="https://as.com/meristation/comics/noticias/muere-frank-miller-leyenda-del-comic-batman-el-regreso-del-caballero-oscuro-sin-city-300-a-los-69-anos-f202612-n/" target="_blank" rel="noopener">AS / MeriStation</a></span>
+              <p class="enfoque-frase">Lo califica de «leyenda» y enumera personajes y sagas; prioriza su legado en el cómic de superhéroes.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="leve" role="img" aria-label="Sesgo: leve"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="leve">LEVE</span>
+              </div>
+            </li>
+            <!-- FIN ENFOQUE MEDIO -->
+            <!-- INICIO ENFOQUE MEDIO -->
+            <li class="enfoque">
+              <span class="enfoque-medio"><a href="https://www.eonline.com/videos/2523357763811/dark-knight-comic-book-legend-frank-miller-dead-at-69" target="_blank" rel="noopener">E! News</a></span>
+              <p class="enfoque-frase">El titular lo vincula con The Dark Knight y el video ofrece un obituario breve; la revisión accesible no aporta una lectura más amplia de su obra.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="leve" role="img" aria-label="Sesgo: leve"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="leve">LEVE</span>
+              </div>
+            </li>
+            <!-- FIN ENFOQUE MEDIO -->
+          </ul>
+          <p class="etiqueta-bloque">Contraste de datos</p>
+          <!-- INICIO CONTRASTE DATO -->
+          <blockquote class="dato">
+            <span class="dato-cifra">69 años</span>
+            AP y las crónicas españolas coinciden en la edad y citan la nota de la familia sobre la causa de muerte; no se identificó una discrepancia entre las fuentes revisadas.
+            <span class="dato-fuente">Fuente de contraste: <a href="https://apnews.com/article/95ec60928078cc269048ab5b41ad311e" target="_blank" rel="noopener">Associated Press</a></span>
+          </blockquote>
+          <!-- FIN CONTRASTE DATO -->
+        </div>
+      </article>
+      <!-- FIN TARJETA TEMA -->
+    </div>
+  </section>
+  <!-- FIN SECTOR -->
+
+  <!-- ===================== SECTOR: OTROS ===================== -->
+  <!-- INICIO SECTOR -->
+  <section class="seccion" id="otros" aria-labelledby="t-otros">
+    <div class="cabecera-sector">
+      <span class="codigo">SECTOR 07</span>
+      <h2 id="t-otros">Otros</h2>
+    </div>
+    <div class="lista-temas">
+<p class="vacio">Sin temas de alta prioridad en esta transmisión.</p>
+    </div>
+  </section>
+  <!-- FIN SECTOR -->
+
+  <!-- ===================== PIE ===================== -->
+  <footer class="panel pie">
+    <h2>Medios no disponibles hoy</h2>
+    <ul>
+      <!-- INICIO MEDIO NO DISPONIBLE -->
+      <li>Diario Ejemplo K</li>
+      <!-- FIN MEDIO NO DISPONIBLE -->
+      <!-- INICIO MEDIO NO DISPONIBLE -->
+      <li>Radio Ejemplo L</li>
+      <!-- FIN MEDIO NO DISPONIBLE -->
+    </ul>
+
+    <p class="pie-datos">
+      Generado: <strong>09.12.26 07:02 h</strong><br>
+      Transmisión: <strong>TR-0030</strong> · Temas: <strong>13</strong> · Medios consultados: <strong>11 de 16</strong>
+    </p>
+
+    <a class="boton" href="index.html">Archivo de transmisiones</a>
+  </footer>
+
+</main>
+
+<script>
+(function () {
+  /* Reloj de lectura: solo decorativo, con protección por si falla */
+  var reloj = document.getElementById('reloj');
+  if (!reloj) return;
+  function actualizar() {
+    try {
+      reloj.textContent = new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+    } catch (e) {
+      reloj.textContent = '--:--';
+    }
+  }
+  actualizar();
+  setInterval(actualizar, 30000);
+})();
+</script>
+</body>
+</html>
