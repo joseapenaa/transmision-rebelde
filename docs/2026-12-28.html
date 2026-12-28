@@ -1,0 +1,1851 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transmisión Rebelde · Informe diario</title>
+<meta name="description" content="Parte diario de prensa en español: lo esencial, temas por sector y contraste de medios.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Share+Tech+Mono&family=VT323&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================
+   TRANSMISIÓN REBELDE · plantilla de informe diario
+   Paleta en tokens. Mobile-first. Sin imágenes externas.
+   ========================================================== */
+:root {
+  --space: #06070a;
+  --panel: #101318;
+  --panel-2: #161a21;
+  --metal: #2c3139;
+  --rivet: #5d6570;
+  --orange: #ff7a1a;
+  --orange-soft: #ffa15c;
+  --bone: #ece4cf;
+  --bone-dim: #b8b09d;
+  --amber: #ffb23a;
+  --amber-dim: #8c6016;
+  --alert: #ff3b30;
+  --grid: rgba(255, 178, 58, 0.14);
+  --gutter: 16px;
+  --display: "Saira Stencil One", "Arial Narrow", Impact, sans-serif;
+  --mono: "Share Tech Mono", ui-monospace, Menlo, Consolas, monospace;
+  --readout: "VT323", "Share Tech Mono", monospace;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html { -webkit-text-size-adjust: 100%; background: var(--space); }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 120% 60% at 50% -10%, rgba(255, 122, 26, 0.10), transparent 60%),
+    radial-gradient(ellipse 100% 50% at 50% 110%, rgba(255, 178, 58, 0.08), transparent 70%),
+    var(--space);
+  color: var(--bone);
+  font-family: var(--mono);
+  font-size: 16px;
+  line-height: 1.55;
+  overflow-x: hidden;
+}
+
+/* Grano analógico (SVG en línea) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.55;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* Líneas de escaneo CRT muy suaves */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 49;
+  background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0) 0 2px, rgba(0, 0, 0, 0.16) 2px 3px);
+  opacity: 0.4;
+}
+
+/* Campo de estrellas lento */
+.stars {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: -300px;
+  height: calc(100% + 300px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.35;
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, #fff, transparent),
+    radial-gradient(1px 1px at 58% 42%, #ffe2b0, transparent),
+    radial-gradient(1.5px 1.5px at 81% 9%, #fff, transparent),
+    radial-gradient(1px 1px at 33% 73%, #ffd9a0, transparent),
+    radial-gradient(1px 1px at 92% 66%, #fff, transparent),
+    radial-gradient(1px 1px at 4% 88%, #fff, transparent);
+  background-size: 260px 260px;
+  animation: deriva 140s linear infinite;
+}
+@keyframes deriva {
+  from { transform: translateY(0); }
+  to { transform: translateY(300px); }
+}
+
+.wrap {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 12px var(--gutter) 40px;
+}
+
+/* ---------- Señal entrante (arranque) ---------- */
+.boot {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: var(--space);
+  display: flex;
+  align-items: center;
+  padding: 24px var(--gutter);
+  pointer-events: none;
+  animation: fuera 0.6s ease 2.3s forwards;
+}
+.boot-bloque {
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  font-family: var(--readout);
+  font-size: 22px;
+  color: var(--amber);
+  text-shadow: 0 0 8px rgba(255, 178, 58, 0.5);
+}
+.boot-bloque p {
+  margin: 0 0 4px;
+  opacity: 0;
+  animation: aparece 0.2s steps(2, end) forwards;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.boot-bloque p:nth-child(1) { animation-delay: 0.1s; }
+.boot-bloque p:nth-child(2) { animation-delay: 0.5s; }
+.boot-bloque p:nth-child(3) { animation-delay: 0.9s; }
+.boot-bloque p:nth-child(4) { animation-delay: 1.3s; }
+.boot-bloque p:nth-child(5) { animation-delay: 1.7s; color: var(--orange); }
+.boot-barra {
+  height: 8px;
+  margin-top: 14px;
+  border: 1px solid var(--amber-dim);
+  overflow: hidden;
+}
+.boot-barra i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--amber);
+  animation: llena 1.7s linear 0.1s forwards;
+}
+@keyframes aparece { to { opacity: 1; } }
+@keyframes llena { to { width: 100%; } }
+@keyframes fuera { to { opacity: 0; visibility: hidden; } }
+
+/* ---------- Paneles metálicos con chaflán ---------- */
+.panel {
+  position: relative;
+  background: linear-gradient(180deg, var(--panel-2), var(--panel));
+  border: 1px solid var(--metal);
+  padding: 18px 16px 16px;
+  clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  min-width: 0;
+}
+/* remaches */
+.panel::before,
+.panel::after {
+  content: "";
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #9aa2ad, var(--rivet) 60%, #20242b);
+  top: 6px;
+}
+.panel::before { left: 6px; }
+.panel::after { right: 6px; }
+
+.panel--cabina {
+  border-color: var(--amber-dim);
+}
+
+/* ---------- Cabecera ---------- */
+.franja {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--bone-dim);
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--metal);
+}
+.franja strong { color: var(--amber); font-weight: normal; }
+
+.titulo {
+  margin: 18px 0 6px;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(30px, 9.4vw, 52px);
+  line-height: 1.02;
+  letter-spacing: 0.02em;
+  color: var(--orange);
+  text-shadow: 0 0 18px rgba(255, 122, 26, 0.25);
+  overflow-wrap: anywhere;
+}
+.subtitulo {
+  margin: 0 0 14px;
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--bone-dim);
+}
+
+.lecturas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+}
+.lectura {
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--metal);
+  background: rgba(0, 0, 0, 0.35);
+  min-width: 0;
+}
+.lectura dt {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--bone-dim);
+}
+.lectura dd {
+  margin: 0;
+  font-family: var(--readout);
+  font-size: 30px;
+  line-height: 1.05;
+  color: var(--amber);
+  text-shadow: 0 0 8px rgba(255, 178, 58, 0.4);
+  overflow-wrap: anywhere;
+}
+.lectura--ancha { grid-column: 1 / -1; }
+.lectura--ancha dd { font-size: 24px; }
+
+.microtexto {
+  margin-top: 12px;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--bone-dim);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+.microtexto span::before { content: "▸ "; color: var(--orange); }
+
+/* ---------- Títulos de sección ---------- */
+.seccion { margin-top: 30px; }
+.cabecera-sector {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 12px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--orange);
+}
+.cabecera-sector .codigo {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--amber);
+  white-space: nowrap;
+}
+.cabecera-sector h2 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 22px;
+  letter-spacing: 0.03em;
+  color: var(--bone);
+  overflow-wrap: anywhere;
+}
+.vacio {
+  margin: 0;
+  padding: 12px;
+  border: 1px dashed var(--rivet);
+  color: var(--bone-dim);
+  font-size: 14px;
+}
+
+/* ---------- Lo esencial (teletipo) ---------- */
+.teletipo {
+  list-style: none;
+  margin: 0;
+  padding: 14px 14px 12px;
+  background: #050607;
+  border: 1px solid var(--amber-dim);
+  font-size: 15px;
+}
+.teletipo li {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: 8px;
+  padding: 7px 0;
+  border-bottom: 1px solid rgba(255, 178, 58, 0.1);
+}
+.teletipo li:last-child { border-bottom: 0; }
+.teletipo .hora { color: var(--orange); }
+.teletipo .texto { color: var(--bone); }
+
+/* ---------- Tarjeta de tema (expediente) ---------- */
+.lista-temas {
+  display: grid;
+  gap: 18px;
+}
+.expediente {
+  position: relative;
+  padding: 0;
+  min-width: 0;
+}
+.expediente-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 14px;
+  background: var(--metal);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--bone-dim);
+}
+.expediente-cuerpo {
+  padding: 14px 16px 16px;
+  background: linear-gradient(180deg, var(--panel-2), var(--panel));
+  border: 1px solid var(--metal);
+  border-top: 0;
+  clip-path: polygon(14px 0, 100% 0, 100% 100%, 0 100%, 0 14px);
+  min-width: 0;
+}
+.sello {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 2px solid var(--orange);
+  color: var(--orange);
+  font-family: var(--display);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  transform: rotate(-2deg);
+}
+.sello--act {
+  border-color: var(--amber);
+  color: var(--amber);
+}
+.expediente h3 {
+  margin: 12px 0 10px;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(20px, 6vw, 26px);
+  line-height: 1.15;
+  color: var(--bone);
+  overflow-wrap: anywhere;
+}
+.resumen p {
+  margin: 0 0 10px;
+  color: var(--bone);
+  font-size: 15px;
+}
+.resumen p:last-child { margin-bottom: 0; }
+
+.etiqueta-bloque {
+  margin: 18px 0 8px;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--amber);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.etiqueta-bloque::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--metal);
+}
+
+/* Chips de medios */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.chip {
+  display: inline-block;
+  padding: 5px 10px;
+  border: 1px solid var(--rivet);
+  background: #0a0c0f;
+  color: var(--bone);
+  text-decoration: none;
+  font-size: 13px;
+  clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.chip:hover,
+.chip:focus-visible { border-color: var(--orange); color: var(--orange-soft); outline: none; }
+.chip:focus-visible { box-shadow: 0 0 0 2px var(--orange); }
+
+/* Enfoque por medio + medidor de cabina */
+.enfoques {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.enfoque {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  padding: 10px 10px 10px 12px;
+  border-left: 2px solid var(--metal);
+  background: rgba(0, 0, 0, 0.25);
+}
+.enfoque-medio {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+.enfoque-frase { margin: 0; font-size: 14px; color: var(--bone); }
+.medidor-fila {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.medidor {
+  display: flex;
+  gap: 3px;
+  margin: 0;
+  padding: 3px;
+  border: 1px solid var(--rivet);
+  background: #050607;
+}
+.medidor span {
+  display: block;
+  width: 24px;
+  height: 10px;
+  background: #1e232a;
+}
+.medidor[data-nivel="neutral"] span:nth-child(1) { background: var(--bone-dim); }
+.medidor[data-nivel="leve"] span:nth-child(-n+2) { background: var(--amber); }
+.medidor[data-nivel="marcado"] span { background: var(--orange); }
+.nivel {
+  font-family: var(--readout);
+  font-size: 20px;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  color: var(--bone);
+}
+.nivel[data-nivel="leve"] { color: var(--amber); }
+.nivel[data-nivel="marcado"] { color: var(--orange-soft); }
+
+/* Contraste de datos */
+.dato {
+  margin: 0;
+  padding: 10px 12px;
+  border-left: 3px solid var(--orange);
+  background: rgba(255, 122, 26, 0.07);
+  font-size: 15px;
+}
+.dato-cifra {
+  display: block;
+  font-family: var(--readout);
+  font-size: 30px;
+  line-height: 1.05;
+  color: var(--orange-soft);
+}
+.dato-fuente {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--bone-dim);
+}
+.dato-fuente a { color: var(--amber); }
+.dato-fuente a:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+
+/* Enlaces genéricos */
+a { color: var(--amber); }
+a:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+
+/* ---------- Pie ---------- */
+.pie {
+  margin-top: 34px;
+  padding: 16px;
+}
+.pie h2 {
+  margin: 0 0 10px;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 18px;
+  color: var(--bone);
+}
+.pie ul {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pie ul li {
+  padding: 3px 8px;
+  border: 1px dashed var(--rivet);
+  color: var(--bone-dim);
+  font-size: 13px;
+}
+.pie-datos {
+  margin: 0 0 14px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--bone-dim);
+}
+.pie-datos strong { color: var(--amber); font-weight: normal; }
+.boton {
+  display: inline-block;
+  padding: 10px 16px;
+  border: 1px solid var(--orange);
+  color: var(--orange-soft);
+  text-decoration: none;
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+}
+.boton:hover,
+.boton:focus-visible { background: rgba(255, 122, 26, 0.12); outline: none; }
+
+/* ---------- Ajustes de ancho mayor ---------- */
+@media (min-width: 600px) {
+  .wrap { padding-top: 24px; }
+  .lecturas { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .lectura--ancha { grid-column: span 2; }
+  .expediente-cuerpo { padding: 18px 22px 22px; }
+  .enfoque { grid-template-columns: 150px minmax(0, 1fr); align-items: start; }
+  .enfoque .medidor-fila { flex-direction: column; align-items: flex-start; }
+}
+
+/* ---------- Movimiento reducido: sin animaciones ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .stars { animation: none; }
+  .boot { display: none; }
+  body::before, body::after { opacity: 0.2; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- Arranque: "señal entrante" (CSS puro, se oculta solo) -->
+<div class="boot" aria-hidden="true">
+  <div class="boot-bloque">
+    <p>&gt; ENLACE ENTRANTE… CANAL SEGURO</p>
+    <p>&gt; BUSCANDO PORTADORA 4.7 GHz</p>
+    <p>&gt; DESCIFRANDO CABECERA TR-0043</p>
+    <p>&gt; VERIFICANDO FUENTES (14/14)</p>
+    <p>&gt; SEÑAL ESTABLE. PARTE LISTO.</p>
+    <div class="boot-barra"><i></i></div>
+  </div>
+</div>
+
+<div class="stars" aria-hidden="true"></div>
+
+<main class="wrap">
+
+  <!-- ===================== CABECERA ===================== -->
+  <header class="panel panel--cabina">
+    <div class="franja">
+      <span>CANAL SEGURO · <strong>ENLACE 07</strong></span>
+      <span>CLASIF. <strong>B-3</strong></span>
+    </div>
+
+    <h1 class="titulo">TRANSMISIÓN<br>REBELDE</h1>
+    <p class="subtitulo">Parte diario de prensa · inteligencia de medios</p>
+
+    <dl class="lecturas">
+      <div class="lectura">
+        <dt>Fecha</dt>
+        <dd>28.12.26</dd>
+      </div>
+      <div class="lectura">
+        <dt>Nº transmisión</dt>
+        <dd>TR-0043</dd>
+      </div>
+      <div class="lectura">
+        <dt>Temas</dt>
+        <dd>15</dd>
+      </div>
+      <div class="lectura">
+        <dt>Medios</dt>
+        <dd>14 de 16</dd>
+      </div>
+      <div class="lectura lectura--ancha">
+        <dt>Hora de lectura (local)</dt>
+        <dd id="reloj">--:--</dd>
+      </div>
+    </dl>
+
+    <div class="microtexto" aria-hidden="true">
+      <span>Coord. 40°25′N 03°42′O</span>
+      <span>Sectores 01–07</span>
+      <span>Emisión 06:37 h</span>
+      <span>Madrid</span>
+    </div>
+  </header>
+
+  <!-- ===================== LO ESENCIAL ===================== -->
+  <section class="seccion" aria-labelledby="esencial">
+    <div class="cabecera-sector">
+      <span class="codigo">BLOQUE 00</span>
+      <h2 id="esencial">Lo esencial</h2>
+    </div>
+
+    <ol class="teletipo">
+      <!-- INICIO LO ESENCIAL ITEM -->
+<li><span class="hora">05:30</span><span class="texto">Felipe VI abre las consultas mientras PP y Vox siguen negociando</span></li>
+<!-- FIN LO ESENCIAL ITEM -->
+<!-- INICIO LO ESENCIAL ITEM -->
+<li><span class="hora">23:15</span><span class="texto">Trump cambia de postura sobre los controles a los chips avanzados</span></li>
+<!-- FIN LO ESENCIAL ITEM -->
+<!-- INICIO LO ESENCIAL ITEM -->
+<li><span class="hora">23:36</span><span class="texto">Las primeras proyecciones dan una amplia victoria a Saicic en Serbia</span></li>
+<!-- FIN LO ESENCIAL ITEM -->
+<!-- INICIO LO ESENCIAL ITEM -->
+<li><span class="hora">05:30</span><span class="texto">Termina el plazo de adaptación de la ley de atención al cliente</span></li>
+<!-- FIN LO ESENCIAL ITEM -->
+<!-- INICIO LO ESENCIAL ITEM -->
+<li><span class="hora">18:21</span><span class="texto">Varias aglomeraciones navideñas dejan decenas de muertos en Nigeria</span></li>
+<!-- FIN LO ESENCIAL ITEM -->
+      
+      
+      
+      
+    </ol>
+  </section>
+
+  <!-- ===================== SECTOR: ESPAÑA ===================== -->
+  <!-- INICIO SECTOR -->
+<section class="seccion" id="espana" aria-labelledby="t-espana">
+    <div class="cabecera-sector">
+      <span class="codigo">SECTOR 01</span>
+      <h2 id="t-espana">España</h2>
+    </div>
+
+    <div class="lista-temas">
+<!-- INICIO TARJETA TEMA -->
+<article class="expediente" aria-labelledby="tema-1-titulo">
+        <div class="expediente-cabecera">
+          <span>EXP. TR0043-01 · Clasif. reservado</span>
+          <span class="sello">ACTUALIZACIÓN</span>
+        </div>
+        <div class="expediente-cuerpo">
+          <h3 id="tema-1-titulo">Felipe VI abre las consultas mientras PP y Vox siguen negociando</h3>
+
+          <div class="resumen"><p>El rey inicia este lunes las audiencias con los representantes parlamentarios para preparar la propuesta de candidato a la presidencia del Gobierno. La ronda continúa el martes. El PP y Vox aún no han hecho público un acuerdo de coalición y sigue abierta la cuestión de si la formación de Santiago Abascal entrará en el Ejecutivo.</p><p>Algunas fuerzas han comunicado que no acudirán. Alberto Núñez Feijóo les ha pedido reconsiderarlo. La ronda abre una fase institucional distinta del reparto de las mesas de las Cortes, ya recogido en ediciones anteriores. La propuesta formal y la votación de investidura siguen pendientes.</p></div>
+
+          <p class="etiqueta-bloque">Lo cubren</p>
+          <ul class="chips">
+            <!-- INICIO CHIP MEDIO -->
+<li><a class="chip" href="https://elpais.com/espana/2026-12-28/el-rey-comienza-la-ronda-de-consultas-sin-acuerdo-cerrado-entre-pp-y-vox.html" rel="noopener">El País · 1</a></li>
+<!-- FIN CHIP MEDIO -->
+<!-- INICIO CHIP MEDIO -->
+<li><a class="chip" href="https://elpais.com/espana/elecciones-generales/2026-12-27/feijoo-pide-a-los-grupos-que-no-iran-a-consultas-con-el-rey-que-reconsideren-su-postura.html" rel="noopener">El País · 2</a></li>
+<!-- FIN CHIP MEDIO -->
+<!-- INICIO CHIP MEDIO -->
+<li><a class="chip" href="https://www.elmundo.es/espana/2026/12/28/6b3155ee21efa0dc578b45a3.html" rel="noopener">El Mundo</a></li>
+<!-- FIN CHIP MEDIO -->
+<!-- INICIO CHIP MEDIO -->
+<li><a class="chip" href="https://www.abc.es/espana/felipe-inicia-undecima-ronda-consultas-encarrilar-investidura-20261227023233-nt.html" rel="noopener">ABC · 1</a></li>
+<!-- FIN CHIP MEDIO -->
+<!-- INICIO CHIP MEDIO -->
+<li><a class="chip" href="https://www.abc.es/espana/dudas-finales-abascal-sobre-entrar-gobierno-20261228023224-nt.html" rel="noopener">ABC · 2</a></li>
+<!-- FIN CHIP MEDIO -->
+<!-- INICIO CHIP MEDIO -->
+<li><a class="chip" href="https://www.libertaddigital.com/espana/politica/2026-12-27/feijoo-pide-a-las-formaciones-que-no-iran-a-la-ronda-del-rey-que-reconsideren-no-hay-epica-en-la-desconsideracion-7509981/?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=Libertad+Digital%3A+Noticias+y+opini%C3%B3n+en+la+red" rel="noopener">Libertad Digital</a></li>
+<!-- FIN CHIP MEDIO -->
+            
+            
+          </ul>
+
+          <p class="etiqueta-bloque">Enfoque por medio</p>
+          <ul class="enfoques">
+            <!-- INICIO ENFOQUE MEDIO -->
+<li class="enfoque">
+              <span class="enfoque-medio">El País · 1</span>
+              <p class="enfoque-frase">Destaca el inicio de la ronda y la ausencia de acuerdo cerrado entre los socios potenciales.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="neutral" role="img" aria-label="Sesgo: neutral"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="neutral">NEUTRAL</span>
+              </div>
+            </li>
+<!-- FIN ENFOQUE MEDIO -->
+<!-- INICIO ENFOQUE MEDIO -->
+<li class="enfoque">
+              <span class="enfoque-medio">El País · 2</span>
+              <p class="enfoque-frase">Atribuye a Feijóo la petición de reconsiderar las ausencias.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="neutral" role="img" aria-label="Sesgo: neutral"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="neutral">NEUTRAL</span>
+              </div>
+            </li>
+<!-- FIN ENFOQUE MEDIO -->
+<!-- INICIO ENFOQUE MEDIO -->
+<li class="enfoque">
+              <span class="enfoque-medio">El Mundo</span>
+              <p class="enfoque-frase">Presenta la elección de Feijóo como prácticamente segura y centra la incertidumbre en Vox.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="leve" role="img" aria-label="Sesgo: leve"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="leve">LEVE</span>
+              </div>
+            </li>
+<!-- FIN ENFOQUE MEDIO -->
+<!-- INICIO ENFOQUE MEDIO -->
+<li class="enfoque">
+              <span class="enfoque-medio">ABC · 1</span>
+              <p class="enfoque-frase">El titular anticipa la investidura de Feijóo como desenlace esperado.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="leve" role="img" aria-label="Sesgo: leve"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="leve">LEVE</span>
+              </div>
+            </li>
+<!-- FIN ENFOQUE MEDIO -->
+<!-- INICIO ENFOQUE MEDIO -->
+<li class="enfoque">
+              <span class="enfoque-medio">ABC · 2</span>
+              <p class="enfoque-frase">Pone el foco en las dudas de Vox y recoge valoraciones internas de ambos partidos.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="leve" role="img" aria-label="Sesgo: leve"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="leve">LEVE</span>
+              </div>
+            </li>
+<!-- FIN ENFOQUE MEDIO -->
+<!-- INICIO ENFOQUE MEDIO -->
+<li class="enfoque">
+              <span class="enfoque-medio">Libertad Digital</span>
+              <p class="enfoque-frase">Destaca el reproche de Feijóo a los grupos ausentes, con una expresión crítica atribuida al dirigente.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="leve" role="img" aria-label="Sesgo: leve"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="leve">LEVE</span>
+              </div>
+            </li>
+<!-- FIN ENFOQUE MEDIO -->
+            
+            
+          </ul>
+
+          <p class="etiqueta-bloque">Contraste de datos</p>
+          <!-- INICIO CONTRASTE DATO -->
+<blockquote class="dato">La agenda de la Casa Real permite comprobar las audiencias previstas. La propuesta de candidato todavía no se ha formalizado.<span class="dato-fuente">Fuente de contraste · <a href="https://www.casareal.es/ES/actividades/Paginas/actividades_agenda-prevista.aspx" rel="noopener">Agenda de la Casa Real</a></span></blockquote>
+<!-- FIN CONTRASTE DATO -->
+        </div>
+      </article>
+<!-- FIN TARJETA TEMA -->
+<!-- INICIO TARJETA TEMA -->
+<article class="expediente" aria-labelledby="tema-2-titulo">
+        <div class="expediente-cabecera">
+          <span>EXP. TR0043-02 · Clasif. reservado</span>
+          <span class="sello">NUEVO</span>
+        </div>
+        <div class="expediente-cuerpo">
+          <h3 id="tema-2-titulo">Termina el plazo de adaptación de la ley de atención al cliente</h3>
+
+          <div class="resumen"><p>Las empresas incluidas en la Ley 10/2025 llegan al final del periodo de adaptación de sus servicios de atención. La norma contempla la posibilidad de solicitar atención personalizada y establece requisitos para la respuesta telefónica, la accesibilidad y la gestión de reclamaciones. El artículo 8 establece que el 95 % de las solicitudes de atención personalizada se atiendan, de media, en menos de tres minutos.</p><p>El plazo y las obligaciones dependen del tipo de servicio y del ámbito de aplicación. La ley ya había entrado en vigor en diciembre de 2025 y concedió doce meses para la adaptación. Conviene distinguir las nuevas exigencias operativas de los derechos que ya estaban vigentes.</p></div>
+
+          <p class="etiqueta-bloque">Lo cubren</p>
+          <ul class="chips">
+            <!-- INICIO CHIP MEDIO -->
+<li><a class="chip" href="https://elpais.com/sociedad/2026-12-28/desde-hoy-si-llama-a-atencion-al-cliente-debe-atenderle-una-persona-al-telefono-antes-de-tres-minutos.html" rel="noopener">El País</a></li>
+<!-- FIN CHIP MEDIO -->
+<!-- INICIO CHIP MEDIO -->
+<li><a class="chip" href="https://www.abc.es/economia/cuentas-corrientes/adios-esperas-telefonicas-cobros-abusivos-protege-nueva-20261228021232-nt.html" rel="noopener">ABC</a></li>
+<!-- FIN CHIP MEDIO -->
+            
+            
+          </ul>
+
+          <p class="etiqueta-bloque">Enfoque por medio</p>
+          <ul class="enfoques">
+            <!-- INICIO ENFOQUE MEDIO -->
+<li class="enfoque">
+              <span class="enfoque-medio">El País</span>
+              <p class="enfoque-frase">El titular resume la medida mediante la espera telefónica y destaca la atención humana.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="leve" role="img" aria-label="Sesgo: leve"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="leve">LEVE</span>
+              </div>
+            </li>
+<!-- FIN ENFOQUE MEDIO -->
+<!-- INICIO ENFOQUE MEDIO -->
+<li class="enfoque">
+              <span class="enfoque-medio">ABC</span>
+              <p class="enfoque-frase">Enfoca los efectos para el consumidor mediante las esperas y los cobros; usa una apertura de tono práctico.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="leve" role="img" aria-label="Sesgo: leve"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="leve">LEVE</span>
+              </div>
+            </li>
+<!-- FIN ENFOQUE MEDIO -->
+            
+            
+          </ul>
+
+          <p class="etiqueta-bloque">Contraste de datos</p>
+          <!-- INICIO CONTRASTE DATO -->
+<blockquote class="dato">El BOE establece el ámbito, las excepciones y el régimen transitorio. El artículo 8 regula la atención personalizada y el 17 los plazos de resolución.<span class="dato-fuente">Fuente de contraste · <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2025-26698" rel="noopener">Ley 10/2025 en el BOE</a></span></blockquote>
+<!-- FIN CONTRASTE DATO -->
+        </div>
+      </article>
+<!-- FIN TARJETA TEMA -->
+<!-- INICIO TARJETA TEMA -->
+<article class="expediente" aria-labelledby="tema-3-titulo">
+        <div class="expediente-cabecera">
+          <span>EXP. TR0043-03 · Clasif. reservado</span>
+          <span class="sello">NUEVO</span>
+        </div>
+        <div class="expediente-cuerpo">
+          <h3 id="tema-3-titulo">La investigación de Forestalia examina la concesión de permisos eólicos</h3>
+
+          <div class="resumen"><p>El País detalla el informe de la Guardia Civil sobre una supuesta red vinculada a la tramitación de proyectos renovables de Forestalia en Aragón. La información describe relaciones familiares y profesionales entre personas investigadas y un posible circuito de pagos para favorecer permisos.</p><p>Las detenciones recientes no equivalen a condenas. La investigación judicial deberá establecer la responsabilidad individual y si los pagos descritos tuvieron el fin que sostienen los investigadores.</p></div>
+
+          <p class="etiqueta-bloque">Lo cubren</p>
+          <ul class="chips">
+            <!-- INICIO CHIP MEDIO -->
+<li><a class="chip" href="https://elpais.com/clima-y-medio-ambiente/2026-12-28/dos-altos-cargos-sus-esposas-y-un-cunado-asi-maniobro-la-red-de-forestalia-para-aprobar-el-mayor-parque-eolico-de-espana.html" rel="noopener">El País</a></li>
+<!-- FIN CHIP MEDIO -->
+            
+            
+          </ul>
+
+          <p class="etiqueta-bloque">Enfoque por medio</p>
+          <ul class="enfoques">
+            <!-- INICIO ENFOQUE MEDIO -->
+<li class="enfoque">
+              <span class="enfoque-medio">El País</span>
+              <p class="enfoque-frase">El titular destaca los vínculos familiares y los cargos. El texto atribuye la hipótesis del entramado a la investigación de la Guardia Civil.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="leve" role="img" aria-label="Sesgo: leve"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="leve">LEVE</span>
+              </div>
+            </li>
+<!-- FIN ENFOQUE MEDIO -->
+            
+            
+          </ul>
+
+          <p class="etiqueta-bloque">Contraste de datos</p>
+          <!-- INICIO CONTRASTE DATO -->
+<blockquote class="dato">La información se apoya en el informe citado por el medio. No se ha consultado aquí el expediente íntegro ni hay una resolución firme que establezca culpabilidad.</blockquote>
+<!-- FIN CONTRASTE DATO -->
+        </div>
+      </article>
+<!-- FIN TARJETA TEMA -->
+      
+    </div>
+  </section>
+<!-- FIN SECTOR -->
+
+  <!-- ===================== SECTOR: INTERNACIONAL ===================== -->
+  <!-- INICIO SECTOR -->
+<section class="seccion" id="internacional" aria-labelledby="t-internacional">
+    <div class="cabecera-sector">
+      <span class="codigo">SECTOR 02</span>
+      <h2 id="t-internacional">Internacional</h2>
+    </div>
+
+    <div class="lista-temas">
+<!-- INICIO TARJETA TEMA -->
+<article class="expediente" aria-labelledby="tema-4-titulo">
+        <div class="expediente-cabecera">
+          <span>EXP. TR0043-04 · Clasif. reservado</span>
+          <span class="sello">NUEVO</span>
+        </div>
+        <div class="expediente-cuerpo">
+          <h3 id="tema-4-titulo">Las primeras proyecciones dan una amplia victoria a Saicic en Serbia</h3>
+
+          <div class="resumen"><p>Radomir Saicic, candidato del movimiento de origen estudiantil, se impone con claridad en las proyecciones de las elecciones presidenciales del domingo. La presidencia serbia tiene funciones principalmente representativas. El resultado llega después de la victoria parlamentaria del movimiento en octubre.</p><p>La organización de observación CRTA estimó un 83,7 % para Saicic y una participación del 33,2 %. Son datos de su muestra, pendientes de los resultados oficiales definitivos. El partido de Aleksandar Vucic había llamado al boicot.</p></div>
+
+          <p class="etiqueta-bloque">Lo cubren</p>
+          <ul class="chips">
+            <!-- INICIO CHIP MEDIO -->
+<li><a class="chip" href="https://elpais.com/internacional/2026-12-27/el-candidato-de-la-lista-estudiantil-se-impone-de-forma-holgada-en-las-presidenciales-de-serbia-segun-las-primeras-proyecciones.html" rel="noopener">El País</a></li>
+<!-- FIN CHIP MEDIO -->
+<!-- INICIO CHIP MEDIO -->
+<li><a class="chip" href="https://www.elmundo.es/internacional/2026/12/27/6b3168e3e9cf4a590e8b4572.html" rel="noopener">El Mundo</a></li>
+<!-- FIN CHIP MEDIO -->
+<!-- INICIO CHIP MEDIO -->
+<li><a class="chip" href="https://www.cnn.com/2026/12/27/europe/serbia-presidential-election-munitions-factory-explosion-intl" rel="noopener">CNN</a></li>
+<!-- FIN CHIP MEDIO -->
+            
+            
+          </ul>
+
+          <p class="etiqueta-bloque">Enfoque por medio</p>
+          <ul class="enfoques">
+            <!-- INICIO ENFOQUE MEDIO -->
+<li class="enfoque">
+              <span class="enfoque-medio">El País</span>
+              <p class="enfoque-frase">Identifica la procedencia de las proyecciones y explica el carácter representativo de la presidencia.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="neutral" role="img" aria-label="Sesgo: neutral"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="neutral">NEUTRAL</span>
+              </div>
+            </li>
+<!-- FIN ENFOQUE MEDIO -->
+<!-- INICIO ENFOQUE MEDIO -->
+<li class="enfoque">
+              <span class="enfoque-medio">El Mundo</span>
+              <p class="enfoque-frase">Presenta el resultado como cierre de la etapa de Vucic y subraya el cambio político.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="leve" role="img" aria-label="Sesgo: leve"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="leve">LEVE</span>
+              </div>
+            </li>
+<!-- FIN ENFOQUE MEDIO -->
+<!-- INICIO ENFOQUE MEDIO -->
+<li class="enfoque">
+              <span class="enfoque-medio">CNN</span>
+              <p class="enfoque-frase">El titular atribuye la victoria a la afirmación del movimiento y recuerda el contexto de la explosión industrial.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="neutral" role="img" aria-label="Sesgo: neutral"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="neutral">NEUTRAL</span>
+              </div>
+            </li>
+<!-- FIN ENFOQUE MEDIO -->
+            
+            
+          </ul>
+
+          <p class="etiqueta-bloque">Contraste de datos</p>
+          <!-- INICIO CONTRASTE DATO -->
+<blockquote class="dato">CRTA publica estimaciones propias basadas en una muestra. La comisión electoral serbia es responsable del resultado oficial.<span class="dato-fuente">Fuente de contraste · <a href="https://crta.rs/en/915-radomir-saicic-elected-president-of-serbia/" rel="noopener">CRTA, estimación preliminar</a> · <a href="https://www.rik.parlament.gov.rs/" rel="noopener">Comisión Electoral de Serbia</a></span></blockquote>
+<!-- FIN CONTRASTE DATO -->
+        </div>
+      </article>
+<!-- FIN TARJETA TEMA -->
+<!-- INICIO TARJETA TEMA -->
+<article class="expediente" aria-labelledby="tema-5-titulo">
+        <div class="expediente-cabecera">
+          <span>EXP. TR0043-05 · Clasif. reservado</span>
+          <span class="sello">NUEVO</span>
+        </div>
+        <div class="expediente-cuerpo">
+          <h3 id="tema-5-titulo">Varias aglomeraciones navideñas dejan decenas de muertos en Nigeria</h3>
+
+          <div class="resumen"><p>Las concentraciones para recibir alimentos y regalos durante las fiestas terminaron en avalanchas mortales en distintas localidades de Nigeria. En Calabar y Bauchi se produjeron algunas de las mayores tragedias. Las autoridades han pedido reforzar la planificación de las reuniones públicas.</p><p>El balance cambia según los incidentes incluidos y el momento de la información. Los recuentos locales distinguen los repartos de comida de otros actos navideños. El presidente expresó sus condolencias y reclamó condiciones seguras para quienes acuden a recibir ayuda.</p></div>
+
+          <p class="etiqueta-bloque">Lo cubren</p>
+          <ul class="chips">
+            <!-- INICIO CHIP MEDIO -->
+<li><a class="chip" href="https://elpais.com/internacional/2026-12-27/varios-muertos-la-mayoria-mujeresen-varias-estampidas-durante-el-reparto-de-arroz-en-nigeria-por-navidad.html" rel="noopener">El País</a></li>
+<!-- FIN CHIP MEDIO -->
+            
+            
+          </ul>
+
+          <p class="etiqueta-bloque">Enfoque por medio</p>
+          <ul class="enfoques">
+            <!-- INICIO ENFOQUE MEDIO -->
+<li class="enfoque">
+              <span class="enfoque-medio">El País</span>
+              <p class="enfoque-frase">Da protagonismo a las víctimas, especialmente mujeres, y relaciona los sucesos con el coste de los alimentos.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="leve" role="img" aria-label="Sesgo: leve"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="leve">LEVE</span>
+              </div>
+            </li>
+<!-- FIN ENFOQUE MEDIO -->
+            
+            
+          </ul>
+
+          <p class="etiqueta-bloque">Contraste de datos</p>
+          <!-- INICIO CONTRASTE DATO -->
+<blockquote class="dato">Los balances locales no son idénticos. AP distingue el incidente de Ebonyi de los repartos de alimentos y recoge que las autoridades seguían evaluándolo.<span class="dato-fuente">Fuente de contraste · <a href="https://apnews.com/article/4addbc9a9f70b4cd777f747e1ec1df51" rel="noopener">Associated Press</a> · <a href="https://www.nta.ng/news/nigeria/hunger-hope-and-a-rumour19-people-died-chasing-rice-in-calabar-on-christmas-day" rel="noopener">NTA, recuento local</a></span></blockquote>
+<!-- FIN CONTRASTE DATO -->
+        </div>
+      </article>
+<!-- FIN TARJETA TEMA -->
+<!-- INICIO TARJETA TEMA -->
+<article class="expediente" aria-labelledby="tema-6-titulo">
+        <div class="expediente-cabecera">
+          <span>EXP. TR0043-06 · Clasif. reservado</span>
+          <span class="sello">NUEVO</span>
+        </div>
+        <div class="expediente-cuerpo">
+          <h3 id="tema-6-titulo">Hezbolá despide a su jefe militar tras el ataque israelí</h3>
+
+          <div class="resumen"><p>El domingo se celebró en Líbano el funeral de Bilal Abu Issa, jefe militar de Hezbolá muerto el sábado en un ataque israelí. La ceremonia reunió a seguidores del grupo y estuvo acompañada por manifestaciones y cortes de carreteras.</p><p>El presidente libanés criticó los ataques. El ejército israelí afirmó que había atacado instalaciones vinculadas a la capacidad militar de Hezbolá. La operación se produce al comienzo del mandato del nuevo Gobierno israelí y en un contexto de tensión sobre el alto el fuego.</p></div>
+
+          <p class="etiqueta-bloque">Lo cubren</p>
+          <ul class="chips">
+            <!-- INICIO CHIP MEDIO -->
+<li><a class="chip" href="https://elpais.com/internacional/2026-12-27/hezbola-entierra-en-medio-de-una-demostracion-de-fuerza-a-su-jefe-militar-asesinado-por-israel.html" rel="noopener">El País</a></li>
+<!-- FIN CHIP MEDIO -->
+<!-- INICIO CHIP MEDIO -->
+<li><a class="chip" href="https://www.bbc.com/mundo/articles/ck2003991qd9o?at_medium=RSS&amp;at_campaign=rss" rel="noopener">BBC Mundo</a></li>
+<!-- FIN CHIP MEDIO -->
+<!-- INICIO CHIP MEDIO -->
+<li><a class="chip" href="https://www.libertaddigital.com/internacional/oriente-medio/2026-12-27/israel-mata-al-jefe-militar-de-hezbola-en-un-bombardeo-cerca-de-beirut-en-coordinacion-con-eeuu-7509964/?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=Libertad+Digital%3A+Noticias+y+opini%C3%B3n+en+la+red" rel="noopener">Libertad Digital</a></li>
+<!-- FIN CHIP MEDIO -->
+<!-- INICIO CHIP MEDIO -->
+<li><a class="chip" href="https://www.cnn.com/2026/12/27/world/video/israel-kills-hezbollah-military-chief-in-first-major-attack-in-lebanon-since-eisenkot-took-office-vrtc-digvid" rel="noopener">CNN</a></li>
+<!-- FIN CHIP MEDIO -->
+            
+            
+          </ul>
+
+          <p class="etiqueta-bloque">Enfoque por medio</p>
+          <ul class="enfoques">
+            <!-- INICIO ENFOQUE MEDIO -->
+<li class="enfoque">
+              <span class="enfoque-medio">El País</span>
+              <p class="enfoque-frase">El titular interpreta la concurrencia al funeral como una demostración de fuerza y recoge reacciones de varias partes.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="leve" role="img" aria-label="Sesgo: leve"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="leve">LEVE</span>
+              </div>
+            </li>
+<!-- FIN ENFOQUE MEDIO -->
+<!-- INICIO ENFOQUE MEDIO -->
+<li class="enfoque">
+              <span class="enfoque-medio">BBC Mundo</span>
+              <p class="enfoque-frase">Prioriza la identidad del fallecido y la localización del ataque.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="neutral" role="img" aria-label="Sesgo: neutral"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="neutral">NEUTRAL</span>
+              </div>
+            </li>
+<!-- FIN ENFOQUE MEDIO -->
+<!-- INICIO ENFOQUE MEDIO -->
+<li class="enfoque">
+              <span class="enfoque-medio">Libertad Digital</span>
+              <p class="enfoque-frase">Destaca la coordinación con Estados Unidos en el titular y sitúa el ataque en el contexto de la operación.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="leve" role="img" aria-label="Sesgo: leve"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="leve">LEVE</span>
+              </div>
+            </li>
+<!-- FIN ENFOQUE MEDIO -->
+<!-- INICIO ENFOQUE MEDIO -->
+<li class="enfoque">
+              <span class="enfoque-medio">CNN</span>
+              <p class="enfoque-frase">El vídeo centra la atención en los seguidores que despiden al jefe militar tras el ataque.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="neutral" role="img" aria-label="Sesgo: neutral"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="neutral">NEUTRAL</span>
+              </div>
+            </li>
+<!-- FIN ENFOQUE MEDIO -->
+            
+            
+          </ul>
+
+          <p class="etiqueta-bloque">Contraste de datos</p>
+          <!-- INICIO CONTRASTE DATO -->
+<blockquote class="dato">Las afirmaciones sobre los objetivos del ataque proceden del ejército israelí. La información sobre el funeral se atribuye a las crónicas del domingo.</blockquote>
+<!-- FIN CONTRASTE DATO -->
+        </div>
+      </article>
+<!-- FIN TARJETA TEMA -->
+      
+    </div>
+  </section>
+<!-- FIN SECTOR -->
+
+  <!-- ===================== SECTOR: EE. UU. ===================== -->
+  <!-- INICIO SECTOR -->
+<section class="seccion" id="eeuu" aria-labelledby="t-eeuu">
+    <div class="cabecera-sector">
+      <span class="codigo">SECTOR 03</span>
+      <h2 id="t-eeuu">EE. UU.</h2>
+    </div>
+
+    <div class="lista-temas">
+<!-- INICIO TARJETA TEMA -->
+<article class="expediente" aria-labelledby="tema-7-titulo">
+        <div class="expediente-cabecera">
+          <span>EXP. TR0043-07 · Clasif. reservado</span>
+          <span class="sello">NUEVO</span>
+        </div>
+        <div class="expediente-cuerpo">
+          <h3 id="tema-7-titulo">Trump cambia de postura sobre los controles a los chips avanzados</h3>
+
+          <div class="resumen"><p>Donald Trump dijo el domingo que no firmará el proyecto aprobado por el Congreso para reforzar los controles sobre la exportación de determinados microprocesadores avanzados. También indicó que permitirá que la medida siga su curso. Días antes había anunciado que pensaba firmarla.</p><p>La iniciativa pretende dificultar el desvío de chips hacia destinos sujetos a restricciones y ampliar la supervisión de usuarios finales. Trump argumentó que podía perjudicar la relación comercial con China. La entrada en vigor prevista depende del trámite legislativo y de los plazos constitucionales.</p></div>
+
+          <p class="etiqueta-bloque">Lo cubren</p>
+          <ul class="chips">
+            <!-- INICIO CHIP MEDIO -->
+<li><a class="chip" href="https://elpais.com/us/2026-12-27/trump-dice-que-no-firmara-la-ley-que-restringe-la-exportacion-de-chips-pero-tampoco-impedira-que-entre-en-vigor.html" rel="noopener">El País</a></li>
+<!-- FIN CHIP MEDIO -->
+<!-- INICIO CHIP MEDIO -->
+<li><a class="chip" href="https://www.cnn.com/2026/12/27/politics/trump-ai-chip-bill" rel="noopener">CNN</a></li>
+<!-- FIN CHIP MEDIO -->
+            
+            
+          </ul>
+
+          <p class="etiqueta-bloque">Enfoque por medio</p>
+          <ul class="enfoques">
+            <!-- INICIO ENFOQUE MEDIO -->
+<li class="enfoque">
+              <span class="enfoque-medio">El País</span>
+              <p class="enfoque-frase">Explica el cambio de postura y recoge tanto las objeciones presidenciales como la finalidad de los controles.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="neutral" role="img" aria-label="Sesgo: neutral"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="neutral">NEUTRAL</span>
+              </div>
+            </li>
+<!-- FIN ENFOQUE MEDIO -->
+<!-- INICIO ENFOQUE MEDIO -->
+<li class="enfoque">
+              <span class="enfoque-medio">CNN</span>
+              <p class="enfoque-frase">El titular destaca la rectificación del compromiso previo de firma.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="neutral" role="img" aria-label="Sesgo: neutral"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="neutral">NEUTRAL</span>
+              </div>
+            </li>
+<!-- FIN ENFOQUE MEDIO -->
+            
+            
+          </ul>
+
+          <p class="etiqueta-bloque">Contraste de datos</p>
+          <!-- INICIO CONTRASTE DATO -->
+<blockquote class="dato">No se ha verificado aquí el texto legislativo definitivo en el registro del Congreso. La fecha de entrada en vigor se presenta como previsión del medio.<span class="dato-fuente">Fuente de contraste · <a href="https://elpais.com/us/2026-12-27/trump-dice-que-no-firmara-la-ley-que-restringe-la-exportacion-de-chips-pero-tampoco-impedira-que-entre-en-vigor.html" rel="noopener">EL PAÍS, explicación legislativa</a></span></blockquote>
+<!-- FIN CONTRASTE DATO -->
+        </div>
+      </article>
+<!-- FIN TARJETA TEMA -->
+<!-- INICIO TARJETA TEMA -->
+<article class="expediente" aria-labelledby="tema-8-titulo">
+        <div class="expediente-cabecera">
+          <span>EXP. TR0043-08 · Clasif. reservado</span>
+          <span class="sello">NUEVO</span>
+        </div>
+        <div class="expediente-cuerpo">
+          <h3 id="tema-8-titulo">Un tiroteo en un templo sij de California deja seis hospitalizados</h3>
+
+          <div class="resumen"><p>La oficina del sheriff del condado de San Joaquín informó de un tiroteo el domingo en un templo sij de French Camp. Seis personas fueron trasladadas a un hospital. La policía detuvo a un sospechoso y seguía investigando su participación.</p><p>Las autoridades corrigieron recuentos iniciales de heridos. No se conocían aún detalles suficientes sobre el estado de todas las víctimas ni el motivo del ataque.</p></div>
+
+          <p class="etiqueta-bloque">Lo cubren</p>
+          <ul class="chips">
+            <!-- INICIO CHIP MEDIO -->
+<li><a class="chip" href="https://www.foxnews.com/us/3-injured-shooting-california-skih-temple" rel="noopener">Fox News</a></li>
+<!-- FIN CHIP MEDIO -->
+<!-- INICIO CHIP MEDIO -->
+<li><a class="chip" href="https://www.cnn.com/2026/12/27/us/california-sikh-temple-shooting-hnk" rel="noopener">CNN</a></li>
+<!-- FIN CHIP MEDIO -->
+            
+            
+          </ul>
+
+          <p class="etiqueta-bloque">Enfoque por medio</p>
+          <ul class="enfoques">
+            <!-- INICIO ENFOQUE MEDIO -->
+<li class="enfoque">
+              <span class="enfoque-medio">Fox News</span>
+              <p class="enfoque-frase">El titular comunica el balance corregido y la detención. La atribución se limita a las autoridades.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="neutral" role="img" aria-label="Sesgo: neutral"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="neutral">NEUTRAL</span>
+              </div>
+            </li>
+<!-- FIN ENFOQUE MEDIO -->
+<!-- INICIO ENFOQUE MEDIO -->
+<li class="enfoque">
+              <span class="enfoque-medio">CNN</span>
+              <p class="enfoque-frase">El titular prioriza el traslado al hospital y atribuye el dato a las autoridades.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="neutral" role="img" aria-label="Sesgo: neutral"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="neutral">NEUTRAL</span>
+              </div>
+            </li>
+<!-- FIN ENFOQUE MEDIO -->
+            
+            
+          </ul>
+
+          <p class="etiqueta-bloque">Contraste de datos</p>
+          <!-- INICIO CONTRASTE DATO -->
+<blockquote class="dato">CBS Sacramento recoge la corrección del sheriff a seis víctimas. La investigación seguía abierta al cierre.<span class="dato-fuente">Fuente de contraste · <a href="https://www.cbsnews.com/sacramento/news/san-joaquin-county-sikh-temple-shooting/" rel="noopener">CBS Sacramento</a> · <a href="https://apnews.com/article/71cbc9fbebef8be8de76defcafc9a3f5" rel="noopener">Associated Press</a></span></blockquote>
+<!-- FIN CONTRASTE DATO -->
+        </div>
+      </article>
+<!-- FIN TARJETA TEMA -->
+      
+    </div>
+  </section>
+<!-- FIN SECTOR -->
+
+  <!-- ===================== SECTOR: VENEZUELA Y LATINOAMÉRICA ===================== -->
+  <!-- INICIO SECTOR -->
+<section class="seccion" id="latam" aria-labelledby="t-latam">
+    <div class="cabecera-sector">
+      <span class="codigo">SECTOR 04</span>
+      <h2 id="t-latam">Venezuela y Latinoamérica</h2>
+    </div>
+
+    <div class="lista-temas">
+<!-- INICIO TARJETA TEMA -->
+<article class="expediente" aria-labelledby="tema-9-titulo">
+        <div class="expediente-cabecera">
+          <span>EXP. TR0043-09 · Clasif. reservado</span>
+          <span class="sello">ACTUALIZACIÓN</span>
+        </div>
+        <div class="expediente-cuerpo">
+          <h3 id="tema-9-titulo">El Caribe ofrece mediar ante la tensión entre Cuba y Estados Unidos</h3>
+
+          <div class="resumen"><p>La Comunidad del Caribe ofreció facilitar un diálogo entre Washington y La Habana para reducir la tensión. México reiteró su rechazo a una intervención militar. El ofrecimiento requiere el consentimiento de ambos gobiernos y no supone que las negociaciones hayan comenzado.</p><p>Miguel Díaz-Canel sostuvo que Cuba defendería su soberanía. Trump habló de la posibilidad de un cambio en la isla mientras se registraban movimientos estadounidenses en la región. Algunos legisladores de ambos partidos reclamaron intervención del Congreso ante una eventual acción militar.</p></div>
+
+          <p class="etiqueta-bloque">Lo cubren</p>
+          <ul class="chips">
+            <!-- INICIO CHIP MEDIO -->
+<li><a class="chip" href="https://elpais.com/us/2026-12-27/naciones-caribenas-ofrecen-mediar-entre-estados-unidos-y-cuba-en-medio-de-la-creciente-tension.html" rel="noopener">El País · 1</a></li>
+<!-- FIN CHIP MEDIO -->
+<!-- INICIO CHIP MEDIO -->
+<li><a class="chip" href="https://elpais.com/mexico/2026-12-28/lopez-obrador-reaparece-para-advertir-a-trump-no-cometa-el-error-de-ordenar-la-invasion-a-cuba.html" rel="noopener">El País · 2</a></li>
+<!-- FIN CHIP MEDIO -->
+<!-- INICIO CHIP MEDIO -->
+<li><a class="chip" href="https://www.bbc.com/mundo/articles/cwvggp9e5gq0o?at_medium=RSS&amp;at_campaign=rss" rel="noopener">BBC Mundo · 1</a></li>
+<!-- FIN CHIP MEDIO -->
+<!-- INICIO CHIP MEDIO -->
+<li><a class="chip" href="https://www.bbc.com/mundo/articles/cke88e7l3572o?at_medium=RSS&amp;at_campaign=rss" rel="noopener">BBC Mundo · 2</a></li>
+<!-- FIN CHIP MEDIO -->
+<!-- INICIO CHIP MEDIO -->
+<li><a class="chip" href="https://www.elmundo.es/internacional/2026/12/28/6b31983ce4d4d823238b4578.html" rel="noopener">El Mundo</a></li>
+<!-- FIN CHIP MEDIO -->
+<!-- INICIO CHIP MEDIO -->
+<li><a class="chip" href="https://www.foxnews.com/politics/trump-says-us-has-chance-free-cuba-he-warns-iran-treading-very-dangerous-territory" rel="noopener">Fox News</a></li>
+<!-- FIN CHIP MEDIO -->
+<!-- INICIO CHIP MEDIO -->
+<li><a class="chip" href="https://www.libertaddigital.com/internacional/latinoamerica/2026-12-27/eeuu-envia-una-veintena-de-aviones-cisterna-a-florida-en-plena-tension-por-cuba-7510002/?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=Libertad+Digital%3A+Noticias+y+opini%C3%B3n+en+la+red" rel="noopener">Libertad Digital</a></li>
+<!-- FIN CHIP MEDIO -->
+<!-- INICIO CHIP MEDIO -->
+<li><a class="chip" href="https://edatv.news/politica/asi-es-gigante-militar-eeuu-90000-toneladas-avistado-frente-costas-cuba" rel="noopener">EDATV</a></li>
+<!-- FIN CHIP MEDIO -->
+<!-- INICIO CHIP MEDIO -->
+<li><a class="chip" href="https://www.cnn.com/2026/12/27/americas/caricom-mediation-us-cuba-tensions-intl-latam" rel="noopener">CNN</a></li>
+<!-- FIN CHIP MEDIO -->
+            
+            
+          </ul>
+
+          <p class="etiqueta-bloque">Enfoque por medio</p>
+          <ul class="enfoques">
+            <!-- INICIO ENFOQUE MEDIO -->
+<li class="enfoque">
+              <span class="enfoque-medio">El País · 1</span>
+              <p class="enfoque-frase">Da espacio al rechazo regional y a las voces estadounidenses que piden control parlamentario.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="leve" role="img" aria-label="Sesgo: leve"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="leve">LEVE</span>
+              </div>
+            </li>
+<!-- FIN ENFOQUE MEDIO -->
+<!-- INICIO ENFOQUE MEDIO -->
+<li class="enfoque">
+              <span class="enfoque-medio">El País · 2</span>
+              <p class="enfoque-frase">Atribuye al expresidente López Obrador su advertencia contra una invasión.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="neutral" role="img" aria-label="Sesgo: neutral"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="neutral">NEUTRAL</span>
+              </div>
+            </li>
+<!-- FIN ENFOQUE MEDIO -->
+<!-- INICIO ENFOQUE MEDIO -->
+<li class="enfoque">
+              <span class="enfoque-medio">BBC Mundo · 1</span>
+              <p class="enfoque-frase">Centra la pieza en la respuesta de Díaz-Canel a la posibilidad de una operación.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="neutral" role="img" aria-label="Sesgo: neutral"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="neutral">NEUTRAL</span>
+              </div>
+            </li>
+<!-- FIN ENFOQUE MEDIO -->
+<!-- INICIO ENFOQUE MEDIO -->
+<li class="enfoque">
+              <span class="enfoque-medio">BBC Mundo · 2</span>
+              <p class="enfoque-frase">Describe el buque avistado frente a Cuba y separa el hecho del contexto diplomático.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="neutral" role="img" aria-label="Sesgo: neutral"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="neutral">NEUTRAL</span>
+              </div>
+            </li>
+<!-- FIN ENFOQUE MEDIO -->
+<!-- INICIO ENFOQUE MEDIO -->
+<li class="enfoque">
+              <span class="enfoque-medio">El Mundo</span>
+              <p class="enfoque-frase">Destaca la respuesta de La Habana a las acusaciones estadounidenses y reproduce su lenguaje crítico.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="leve" role="img" aria-label="Sesgo: leve"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="leve">LEVE</span>
+              </div>
+            </li>
+<!-- FIN ENFOQUE MEDIO -->
+<!-- INICIO ENFOQUE MEDIO -->
+<li class="enfoque">
+              <span class="enfoque-medio">Fox News</span>
+              <p class="enfoque-frase">Prioriza las declaraciones de Trump sobre la oportunidad de liberar Cuba y las vincula con Irán.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="leve" role="img" aria-label="Sesgo: leve"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="leve">LEVE</span>
+              </div>
+            </li>
+<!-- FIN ENFOQUE MEDIO -->
+<!-- INICIO ENFOQUE MEDIO -->
+<li class="enfoque">
+              <span class="enfoque-medio">Libertad Digital</span>
+              <p class="enfoque-frase">Enfoca los movimientos de aviones en Florida y recoge la explicación del Mando Sur.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="leve" role="img" aria-label="Sesgo: leve"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="leve">LEVE</span>
+              </div>
+            </li>
+<!-- FIN ENFOQUE MEDIO -->
+<!-- INICIO ENFOQUE MEDIO -->
+<li class="enfoque">
+              <span class="enfoque-medio">EDATV</span>
+              <p class="enfoque-frase">Subraya el tamaño del buque avistado y su función; el énfasis del titular es militar.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="leve" role="img" aria-label="Sesgo: leve"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="leve">LEVE</span>
+              </div>
+            </li>
+<!-- FIN ENFOQUE MEDIO -->
+<!-- INICIO ENFOQUE MEDIO -->
+<li class="enfoque">
+              <span class="enfoque-medio">CNN</span>
+              <p class="enfoque-frase">Combina en el titular las declaraciones de Trump con la oferta de mediación caribeña.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="neutral" role="img" aria-label="Sesgo: neutral"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="neutral">NEUTRAL</span>
+              </div>
+            </li>
+<!-- FIN ENFOQUE MEDIO -->
+            
+            
+          </ul>
+
+          <p class="etiqueta-bloque">Contraste de datos</p>
+          <!-- INICIO CONTRASTE DATO -->
+<blockquote class="dato">La presencia de medios militares y las declaraciones no permiten confirmar que se haya decidido una operación. La oferta de CARICOM se recoge como tal.</blockquote>
+<!-- FIN CONTRASTE DATO -->
+        </div>
+      </article>
+<!-- FIN TARJETA TEMA -->
+<!-- INICIO TARJETA TEMA -->
+<article class="expediente" aria-labelledby="tema-10-titulo">
+        <div class="expediente-cabecera">
+          <span>EXP. TR0043-10 · Clasif. reservado</span>
+          <span class="sello">NUEVO</span>
+        </div>
+        <div class="expediente-cuerpo">
+          <h3 id="tema-10-titulo">Bolivia afronta emergencias simultáneas por calor y lluvias</h3>
+
+          <div class="resumen"><p>Las autoridades bolivianas comunicaron fallecimientos asociados a una ola de calor y a lluvias intensas. En el sur se registraron problemas de agua y atención sanitaria, mientras las precipitaciones y crecidas afectaron a otras regiones.</p><p>BBC Mundo informó de al menos 22 muertes en varios días. Defensa Civil describió el despliegue de recursos y daños en viviendas y vías. Las cifras reflejan un balance provisional de episodios distintos.</p></div>
+
+          <p class="etiqueta-bloque">Lo cubren</p>
+          <ul class="chips">
+            <!-- INICIO CHIP MEDIO -->
+<li><a class="chip" href="https://www.bbc.com/mundo/articles/cq3dd58lex2go?at_medium=RSS&amp;at_campaign=rss" rel="noopener">BBC Mundo</a></li>
+<!-- FIN CHIP MEDIO -->
+            
+            
+          </ul>
+
+          <p class="etiqueta-bloque">Enfoque por medio</p>
+          <ul class="enfoques">
+            <!-- INICIO ENFOQUE MEDIO -->
+<li class="enfoque">
+              <span class="enfoque-medio">BBC Mundo</span>
+              <p class="enfoque-frase">Distingue los efectos del calor y las lluvias y los sitúa en el contexto de El Niño.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="neutral" role="img" aria-label="Sesgo: neutral"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="neutral">NEUTRAL</span>
+              </div>
+            </li>
+<!-- FIN ENFOQUE MEDIO -->
+            
+            
+          </ul>
+
+          <p class="etiqueta-bloque">Contraste de datos</p>
+          <!-- INICIO CONTRASTE DATO -->
+<blockquote class="dato">La agencia estatal ABI confirma emergencias y actuaciones de Defensa Civil. AP recoge el balance de 22 atribuido a autoridades locales.<span class="dato-fuente">Fuente de contraste · <a href="https://abi.bo/bolivia-enfrenta-emergencias-por-fenomenos-climaticos-que-dejan-fallecidos-desaparecidos-damnificadas-y-danos-materiales/" rel="noopener">Agencia Boliviana de Información</a> · <a href="https://www.myjournalcourier.com/news/world/article/el-ni-o-provoca-22-muertes-en-seis-d-as-en-22598855.php" rel="noopener">Associated Press, balance</a></span></blockquote>
+<!-- FIN CONTRASTE DATO -->
+        </div>
+      </article>
+<!-- FIN TARJETA TEMA -->
+      
+    </div>
+  </section>
+<!-- FIN SECTOR -->
+
+  <!-- ===================== SECTOR: DEPORTES ===================== -->
+  <!-- INICIO SECTOR -->
+<section class="seccion" id="deportes" aria-labelledby="t-deportes">
+    <div class="cabecera-sector">
+      <span class="codigo">SECTOR 05</span>
+      <h2 id="t-deportes">Deportes</h2>
+    </div>
+    <div class="lista-temas">
+<!-- INICIO TARJETA TEMA -->
+<article class="expediente" aria-labelledby="tema-11-titulo">
+        <div class="expediente-cabecera">
+          <span>EXP. TR0043-11 · Clasif. reservado</span>
+          <span class="sello">NUEVO</span>
+        </div>
+        <div class="expediente-cuerpo">
+          <h3 id="tema-11-titulo">El Arsenal cede puntos ante el Crystal Palace</h3>
+
+          <div class="resumen"><p>El Arsenal empató a un gol en casa del Crystal Palace. Kai Havertz adelantó al líder y Axel Disasi igualó en el tramo final. El resultado reduce el margen del equipo de Mikel Arteta en la parte alta de la Premier League.</p><p>La crónica destaca la importancia de la jugada a balón parado que permitió al Palace rescatar un punto. El encuentro formó parte de la jornada navideña del campeonato inglés.</p></div>
+
+          <p class="etiqueta-bloque">Lo cubren</p>
+          <ul class="chips">
+            <!-- INICIO CHIP MEDIO -->
+<li><a class="chip" href="https://espndeportes.espn.com/futbol/partido/_/juegoId/401878735/arsenal-crystal-palace" rel="noopener">ESPN Deportes</a></li>
+<!-- FIN CHIP MEDIO -->
+<!-- INICIO CHIP MEDIO -->
+<li><a class="chip" href="https://as.com/futbol/internacional/tropezon-del-arsenal-f202612-n/" rel="noopener">AS</a></li>
+<!-- FIN CHIP MEDIO -->
+<!-- INICIO CHIP MEDIO -->
+<li><a class="chip" href="https://www.marca.com/futbol/premier-league/cronica/2026/12/27/crystal-palace-aplica-arsenal-propia-medicina-comprime-premier.html" rel="noopener">Marca</a></li>
+<!-- FIN CHIP MEDIO -->
+<!-- INICIO CHIP MEDIO -->
+<li><a class="chip" href="https://www.libertaddigital.com/deportes/futbol/2026-12-27/el-united-de-pochettino-supera-al-forest-y-sale-del-descenso-7510052/?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=Libertad+Digital%3A+Noticias+y+opini%C3%B3n+en+la+red" rel="noopener">Libertad Digital</a></li>
+<!-- FIN CHIP MEDIO -->
+            
+            
+          </ul>
+
+          <p class="etiqueta-bloque">Enfoque por medio</p>
+          <ul class="enfoques">
+            <!-- INICIO ENFOQUE MEDIO -->
+<li class="enfoque">
+              <span class="enfoque-medio">ESPN Deportes</span>
+              <p class="enfoque-frase">Resume el marcador y atribuye los goles a sus autores.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="neutral" role="img" aria-label="Sesgo: neutral"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="neutral">NEUTRAL</span>
+              </div>
+            </li>
+<!-- FIN ENFOQUE MEDIO -->
+<!-- INICIO ENFOQUE MEDIO -->
+<li class="enfoque">
+              <span class="enfoque-medio">AS</span>
+              <p class="enfoque-frase">La expresión del titular presenta el empate como un tropiezo del líder y destaca el balón parado.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="leve" role="img" aria-label="Sesgo: leve"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="leve">LEVE</span>
+              </div>
+            </li>
+<!-- FIN ENFOQUE MEDIO -->
+<!-- INICIO ENFOQUE MEDIO -->
+<li class="enfoque">
+              <span class="enfoque-medio">Marca</span>
+              <p class="enfoque-frase">Interpreta el empate como un resultado que comprime la clasificación.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="leve" role="img" aria-label="Sesgo: leve"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="leve">LEVE</span>
+              </div>
+            </li>
+<!-- FIN ENFOQUE MEDIO -->
+<!-- INICIO ENFOQUE MEDIO -->
+<li class="enfoque">
+              <span class="enfoque-medio">Libertad Digital</span>
+              <p class="enfoque-frase">Agrupa el empate del Arsenal con otros resultados y emplea un verbo valorativo para describirlo.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="leve" role="img" aria-label="Sesgo: leve"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="leve">LEVE</span>
+              </div>
+            </li>
+<!-- FIN ENFOQUE MEDIO -->
+            
+            
+          </ul>
+
+          <p class="etiqueta-bloque">Contraste de datos</p>
+          <!-- INICIO CONTRASTE DATO -->
+<blockquote class="dato">El marcador y los autores coinciden en las crónicas consultadas. No se incluye una clasificación completa sin acta oficial contrastada.</blockquote>
+<!-- FIN CONTRASTE DATO -->
+        </div>
+      </article>
+<!-- FIN TARJETA TEMA -->
+<!-- INICIO TARJETA TEMA -->
+<article class="expediente" aria-labelledby="tema-12-titulo">
+        <div class="expediente-cabecera">
+          <span>EXP. TR0043-12 · Clasif. reservado</span>
+          <span class="sello">NUEVO</span>
+        </div>
+        <div class="expediente-cuerpo">
+          <h3 id="tema-12-titulo">El Madrid gana en el Palau y sigue invicto en la Liga Endesa</h3>
+
+          <div class="resumen"><p>El Real Madrid venció al Barcelona por 107 a 89 en el Palau Blaugrana. El equipo visitante amplió la ventaja en el tercer cuarto y aseguró matemáticamente el primer puesto de la primera vuelta. Sergio Llull anotó 18 puntos.</p><p>La victoria mantuvo al Madrid con catorce triunfos y ninguna derrota. La afición local mostró su descontento al terminar el encuentro, según las crónicas españolas.</p></div>
+
+          <p class="etiqueta-bloque">Lo cubren</p>
+          <ul class="chips">
+            <!-- INICIO CHIP MEDIO -->
+<li><a class="chip" href="https://elpais.com/deportes/baloncesto/2026-12-27/triunfo-del-real-madrid-y-panolada-al-barcelona.html" rel="noopener">El País</a></li>
+<!-- FIN CHIP MEDIO -->
+<!-- INICIO CHIP MEDIO -->
+<li><a class="chip" href="https://www.elmundo.es/deportes/baloncesto/liga-endesa/2026/12/27/6b31753ee4d4d8ad288b4575.html" rel="noopener">El Mundo</a></li>
+<!-- FIN CHIP MEDIO -->
+<!-- INICIO CHIP MEDIO -->
+<li><a class="chip" href="https://www.libertaddigital.com/deportes/baloncesto/2026-12-27/el-real-madrid-gana-89-107-al-barca-en-el-palau-y-sigue-invicto-en-la-liga-endesa-7510087/?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=Libertad+Digital%3A+Noticias+y+opini%C3%B3n+en+la+red" rel="noopener">Libertad Digital</a></li>
+<!-- FIN CHIP MEDIO -->
+<!-- INICIO CHIP MEDIO -->
+<li><a class="chip" href="https://www.marca.com/baloncesto/acb/2026/12/27/llull-domina-clasico-madrid-devuelve-barca-crisis.html" rel="noopener">Marca</a></li>
+<!-- FIN CHIP MEDIO -->
+            
+            
+          </ul>
+
+          <p class="etiqueta-bloque">Enfoque por medio</p>
+          <ul class="enfoques">
+            <!-- INICIO ENFOQUE MEDIO -->
+<li class="enfoque">
+              <span class="enfoque-medio">El País</span>
+              <p class="enfoque-frase">Destaca la reacción del público azulgrana además del resultado.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="leve" role="img" aria-label="Sesgo: leve"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="leve">LEVE</span>
+              </div>
+            </li>
+<!-- FIN ENFOQUE MEDIO -->
+<!-- INICIO ENFOQUE MEDIO -->
+<li class="enfoque">
+              <span class="enfoque-medio">El Mundo</span>
+              <p class="enfoque-frase">El verbo del titular subraya la amplitud de la derrota local.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="leve" role="img" aria-label="Sesgo: leve"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="leve">LEVE</span>
+              </div>
+            </li>
+<!-- FIN ENFOQUE MEDIO -->
+<!-- INICIO ENFOQUE MEDIO -->
+<li class="enfoque">
+              <span class="enfoque-medio">Libertad Digital</span>
+              <p class="enfoque-frase">Pone el acento en la contundencia del triunfo y la continuidad de la racha.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="leve" role="img" aria-label="Sesgo: leve"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="leve">LEVE</span>
+              </div>
+            </li>
+<!-- FIN ENFOQUE MEDIO -->
+<!-- INICIO ENFOQUE MEDIO -->
+<li class="enfoque">
+              <span class="enfoque-medio">Marca</span>
+              <p class="enfoque-frase">Destaca a Llull y la reacción de la grada para narrar el Clásico.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="leve" role="img" aria-label="Sesgo: leve"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="leve">LEVE</span>
+              </div>
+            </li>
+<!-- FIN ENFOQUE MEDIO -->
+            
+            
+          </ul>
+
+          <p class="etiqueta-bloque">Contraste de datos</p>
+          <!-- INICIO CONTRASTE DATO -->
+<blockquote class="dato">El acta de la ACB confirma el 89-107, los 18 puntos de Llull y el balance de 14-0 del Madrid.<span class="dato-fuente">Fuente de contraste · <a href="https://live.acb.com/en/partidos/barca-vs-real-madrid-105500/resumen?round=6039" rel="noopener">Acta oficial ACB</a></span></blockquote>
+<!-- FIN CONTRASTE DATO -->
+        </div>
+      </article>
+<!-- FIN TARJETA TEMA -->
+<!-- INICIO TARJETA TEMA -->
+<article class="expediente" aria-labelledby="tema-13-titulo">
+        <div class="expediente-cabecera">
+          <span>EXP. TR0043-13 · Clasif. reservado</span>
+          <span class="sello">NUEVO</span>
+        </div>
+        <div class="expediente-cuerpo">
+          <h3 id="tema-13-titulo">Jacksonville resiste la remontada de Dallas en la NFL</h3>
+
+          <div class="resumen"><p>Los Jacksonville Jaguars vencieron a los Dallas Cowboys en el cierre dominical de la semana de la NFL. Dallas estuvo cerca de remontar gracias a la actuación ofensiva de Dak Prescott, mientras la defensa volvió a sufrir para contener a Jacksonville.</p><p>El triunfo mantiene a los Jaguars en la pelea por mejorar su posición de cara a la postemporada. La liga ya los había señalado como campeones de su división antes de este encuentro.</p></div>
+
+          <p class="etiqueta-bloque">Lo cubren</p>
+          <ul class="chips">
+            <!-- INICIO CHIP MEDIO -->
+<li><a class="chip" href="https://espndeportes.espn.com/futbol-americano/nfl/juego/_/juegoId/401873154/jaguars-cowboys" rel="noopener">ESPN Deportes</a></li>
+<!-- FIN CHIP MEDIO -->
+<!-- INICIO CHIP MEDIO -->
+<li><a class="chip" href="https://www.foxnews.com/outkick-sports/dak-prescott-nearly-pulls-off-sunday-night-miracle-against-jaguars-before-cowboys-defense-gives-it-away" rel="noopener">Fox News</a></li>
+<!-- FIN CHIP MEDIO -->
+<!-- INICIO CHIP MEDIO -->
+<li><a class="chip" href="https://www.foxsports.com/stories/nfl/jacksonville-jaguars-vs-dallas-cowboys-nfl-takeaways-december-27-2026" rel="noopener">Fox Sports USA</a></li>
+<!-- FIN CHIP MEDIO -->
+            
+            
+          </ul>
+
+          <p class="etiqueta-bloque">Enfoque por medio</p>
+          <ul class="enfoques">
+            <!-- INICIO ENFOQUE MEDIO -->
+<li class="enfoque">
+              <span class="enfoque-medio">ESPN Deportes</span>
+              <p class="enfoque-frase">Se centra en la resistencia de Jacksonville y su posición para la postemporada.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="neutral" role="img" aria-label="Sesgo: neutral"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="neutral">NEUTRAL</span>
+              </div>
+            </li>
+<!-- FIN ENFOQUE MEDIO -->
+<!-- INICIO ENFOQUE MEDIO -->
+<li class="enfoque">
+              <span class="enfoque-medio">Fox News</span>
+              <p class="enfoque-frase">La sección deportiva enfatiza la remontada frustrada y critica a la defensa de Dallas.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="leve" role="img" aria-label="Sesgo: leve"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="leve">LEVE</span>
+              </div>
+            </li>
+<!-- FIN ENFOQUE MEDIO -->
+<!-- INICIO ENFOQUE MEDIO -->
+<li class="enfoque">
+              <span class="enfoque-medio">Fox Sports USA</span>
+              <p class="enfoque-frase">Califica la victoria como poco convincente y organiza el análisis en tres conclusiones.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="leve" role="img" aria-label="Sesgo: leve"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="leve">LEVE</span>
+              </div>
+            </li>
+<!-- FIN ENFOQUE MEDIO -->
+            
+            
+          </ul>
+
+          <p class="etiqueta-bloque">Contraste de datos</p>
+          <!-- INICIO CONTRASTE DATO -->
+<blockquote class="dato">La previa oficial de la NFL confirma que Jacksonville ya había ganado su división. No se aporta marcador final al faltar un acta oficial verificada del partido.<span class="dato-fuente">Fuente de contraste · <a href="https://media.nfl.com/content/dam/communications/football-communications/2026/capsules/Week%2016%20Capsules.pdf" rel="noopener">NFL, previa oficial</a></span></blockquote>
+<!-- FIN CONTRASTE DATO -->
+        </div>
+      </article>
+<!-- FIN TARJETA TEMA -->
+<!-- INICIO TARJETA TEMA -->
+<article class="expediente" aria-labelledby="tema-14-titulo">
+        <div class="expediente-cabecera">
+          <span>EXP. TR0043-14 · Clasif. reservado</span>
+          <span class="sello">NUEVO</span>
+        </div>
+        <div class="expediente-cuerpo">
+          <h3 id="tema-14-titulo">Musetti y Zverev avanzan en la exhibición de Riad</h3>
+
+          <div class="resumen"><p>Lorenzo Musetti superó a Daniil Medvedev en los cuartos del Six Kings Slam y se enfrentará a Carlos Alcaraz. Alexander Zverev ganó a Casper Ruud y tendrá a Novak Djokovic como rival en la otra semifinal.</p><p>El torneo de Riad es una exhibición de pretemporada. Las semifinales están previstas para el lunes y la final para el miércoles.</p></div>
+
+          <p class="etiqueta-bloque">Lo cubren</p>
+          <ul class="chips">
+            <!-- INICIO CHIP MEDIO -->
+<li><a class="chip" href="https://espndeportes.espn.com/tenis/nota/_/id/17680589/six-kings-slam-2026-zverev-y-musetti-avanzaron-a-las-semifinales-y-seran-los-rivales-de-djokovic-y-alcaraz" rel="noopener">ESPN Deportes</a></li>
+<!-- FIN CHIP MEDIO -->
+<!-- INICIO CHIP MEDIO -->
+<li><a class="chip" href="https://www.libertaddigital.com/deportes/tenis/2026-12-27/carlos-alcaraz-abre-la-pretemporada-con-una-semifinal-ante-musetti-en-el-six-kings-slam-de-riad-7510079/?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=Libertad+Digital%3A+Noticias+y+opini%C3%B3n+en+la+red" rel="noopener">Libertad Digital</a></li>
+<!-- FIN CHIP MEDIO -->
+            
+            
+          </ul>
+
+          <p class="etiqueta-bloque">Enfoque por medio</p>
+          <ul class="enfoques">
+            <!-- INICIO ENFOQUE MEDIO -->
+<li class="enfoque">
+              <span class="enfoque-medio">ESPN Deportes</span>
+              <p class="enfoque-frase">Identifica a los ganadores de cuartos y sus próximos adversarios.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="neutral" role="img" aria-label="Sesgo: neutral"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="neutral">NEUTRAL</span>
+              </div>
+            </li>
+<!-- FIN ENFOQUE MEDIO -->
+<!-- INICIO ENFOQUE MEDIO -->
+<li class="enfoque">
+              <span class="enfoque-medio">Libertad Digital</span>
+              <p class="enfoque-frase">Prioriza el cruce entre Musetti y Alcaraz desde el interés del jugador español.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="neutral" role="img" aria-label="Sesgo: neutral"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="neutral">NEUTRAL</span>
+              </div>
+            </li>
+<!-- FIN ENFOQUE MEDIO -->
+            
+            
+          </ul>
+
+          <p class="etiqueta-bloque">Contraste de datos</p>
+          <!-- INICIO CONTRASTE DATO -->
+<blockquote class="dato">La organización difundió el resultado de Musetti ante Medvedev. Europa Press confirma los emparejamientos y el carácter de exhibición.<span class="dato-fuente">Fuente de contraste · <a href="https://www.youtube.com/watch?v=Szx9jGuNaII" rel="noopener">Netflix Sports, resumen del encuentro</a> · <a href="https://www.europapress.es/deportes/tenis-00166/noticia-alcaraz-medira-musetti-semifinales-six-kings-slam-20261227201833.html" rel="noopener">Europa Press</a></span></blockquote>
+<!-- FIN CONTRASTE DATO -->
+        </div>
+      </article>
+<!-- FIN TARJETA TEMA -->
+      <!-- Si no hay temas hoy, mantener este bloque. Si hay, repetir TARJETA TEMA y eliminar el aviso. -->
+      
+    </div>
+  </section>
+<!-- FIN SECTOR -->
+
+  <!-- ===================== SECTOR: ESPECTÁCULOS ===================== -->
+  <!-- INICIO SECTOR -->
+<section class="seccion" id="espectaculos" aria-labelledby="t-espectaculos">
+    <div class="cabecera-sector">
+      <span class="codigo">SECTOR 06</span>
+      <h2 id="t-espectaculos">Espectáculos</h2>
+    </div>
+    <div class="lista-temas">
+<!-- INICIO TARJETA TEMA -->
+<article class="expediente" aria-labelledby="tema-15-titulo">
+        <div class="expediente-cabecera">
+          <span>EXP. TR0043-15 · Clasif. reservado</span>
+          <span class="sello">NUEVO</span>
+        </div>
+        <div class="expediente-cuerpo">
+          <h3 id="tema-15-titulo">Muere Denosh Bennett, cantante y bailarina de Making the Band</h3>
+
+          <div class="resumen"><p>Denosh Bennett, cantante y bailarina conocida por su participación en el programa de MTV Making the Band, murió el día de Navidad a los 50 años. Su marido comunicó el fallecimiento. E! News informó de que había afrontado una enfermedad oncológica durante varios años.</p></div>
+
+          <p class="etiqueta-bloque">Lo cubren</p>
+          <ul class="chips">
+            <!-- INICIO CHIP MEDIO -->
+<li><a class="chip" href="https://www.tmz.com/2026/12/27/denosh-bennett-dead/" rel="noopener">TMZ</a></li>
+<!-- FIN CHIP MEDIO -->
+<!-- INICIO CHIP MEDIO -->
+<li><a class="chip" href="https://www.eonline.com/news/1439124/denosh-bennett-making-the-band-alum-dead-at-50-from-cancer?cmpid=rss-syndicate-genericrss-us-top_stories" rel="noopener">E! News</a></li>
+<!-- FIN CHIP MEDIO -->
+            
+            
+          </ul>
+
+          <p class="etiqueta-bloque">Enfoque por medio</p>
+          <ul class="enfoques">
+            <!-- INICIO ENFOQUE MEDIO -->
+<li class="enfoque">
+              <span class="enfoque-medio">TMZ</span>
+              <p class="enfoque-frase">Atribuye la noticia del fallecimiento al mensaje de su marido y recuerda su paso por la televisión.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="neutral" role="img" aria-label="Sesgo: neutral"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="neutral">NEUTRAL</span>
+              </div>
+            </li>
+<!-- FIN ENFOQUE MEDIO -->
+<!-- INICIO ENFOQUE MEDIO -->
+<li class="enfoque">
+              <span class="enfoque-medio">E! News</span>
+              <p class="enfoque-frase">El titular incorpora la enfermedad y el texto repasa la trayectoria artística de Bennett.</p>
+              <div class="medidor-fila">
+                <span class="medidor" data-nivel="leve" role="img" aria-label="Sesgo: leve"><span></span><span></span><span></span></span>
+                <span class="nivel" data-nivel="leve">LEVE</span>
+              </div>
+            </li>
+<!-- FIN ENFOQUE MEDIO -->
+            
+            
+          </ul>
+
+          <p class="etiqueta-bloque">Contraste de datos</p>
+          <!-- INICIO CONTRASTE DATO -->
+<blockquote class="dato">Los dos medios coinciden en la edad y la fecha. La información médica se atribuye a la cobertura de E! News.</blockquote>
+<!-- FIN CONTRASTE DATO -->
+        </div>
+      </article>
+<!-- FIN TARJETA TEMA -->
+      <!-- Si no hay temas hoy, mantener este bloque. Si hay, repetir TARJETA TEMA y eliminar el aviso. -->
+      
+    </div>
+  </section>
+<!-- FIN SECTOR -->
+
+  <!-- ===================== SECTOR: OTROS ===================== -->
+  <!-- INICIO SECTOR -->
+<section class="seccion" id="otros" aria-labelledby="t-otros">
+    <div class="cabecera-sector">
+      <span class="codigo">SECTOR 07</span>
+      <h2 id="t-otros">Otros</h2>
+    </div>
+    <div class="lista-temas">
+<p class="vacio">Sin temas de alta prioridad en esta transmisión.</p>
+      
+    </div>
+  </section>
+<!-- FIN SECTOR -->
+
+  <!-- ===================== PIE ===================== -->
+  <footer class="panel pie">
+    <h2>Medios no disponibles hoy</h2>
+    <ul>
+      <!-- INICIO MEDIO NO DISPONIBLE -->
+<li>Líder en Deportes · RSS y portada devolvieron HTTP 520 en tres intentos.</li>
+<!-- FIN MEDIO NO DISPONIBLE -->
+<!-- INICIO MEDIO NO DISPONIBLE -->
+<li>Fox Sports México · error DNS en portada en tres intentos.</li>
+<!-- FIN MEDIO NO DISPONIBLE -->
+      
+    </ul>
+
+    <p class="pie-datos">
+      Generado: <strong>28.12.26 06:37 h</strong><br>
+      Transmisión: <strong>TR-0043</strong> · Temas: <strong>15</strong> · Medios consultados: <strong>14 de 16</strong>
+    </p>
+
+    <a class="boton" href="index.html">Archivo de transmisiones</a>
+  </footer>
+
+</main>
+
+<script>
+(function () {
+  /* Reloj de lectura: solo decorativo, con protección por si falla */
+  var reloj = document.getElementById('reloj');
+  if (!reloj) return;
+  function actualizar() {
+    try {
+      reloj.textContent = new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+    } catch (e) {
+      reloj.textContent = '--:--';
+    }
+  }
+  actualizar();
+  setInterval(actualizar, 30000);
+})();
+</script>
+</body>
+</html>
